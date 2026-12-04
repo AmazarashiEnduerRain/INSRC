@@ -1,0 +1,49 @@
+# Python and local development products; uv.lock remains versioned.
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+/.coverage.*
+/htmlcov/
+/build/
+/dist/
+*.egg-info/
+
+# Credentials and machine-local configuration. Examples remain reviewable.
+.env
+.env.*
+!.env.example
+!.env.*.example
+/secrets/
+/configs/local/
+
+# Root runtime locations, not audit evidence or future checked-in fixtures.
+/.cache/
+/.tmp/
+/runs/
+/output/
+/outputs/
+/logs/
+/artifacts/
+/memory_bank/
+/models/
+/data/raw/
+/data/private/
+/data/benchmarks/
+
+# OS metadata.
+.DS_Store
+Thumbs.db
+
+# Test reports, packaging metadata and local key material.
+/test-results/
+/.tox/
+/.nox/
+*.key
+*.pem
+
+xskill-audit/

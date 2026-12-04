@@ -1,0 +1,5 @@
+# Explicit offline exact-text baseline. Real evaluation should configure an
+# independent OpenAI-compatible judge (see configs/judge.example.toml).
+# No normalization or semantic-equivalence claim is made by this fixture judge.
+[primary]
+kind = "exact"

@@ -1,0 +1,29 @@
+# C4 offline fixture, deliberately separate from the existing C2/C3 manifest.
+[workflow]
+profile = "fixture"
+feedback_profile = "rollout/v1"
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "policy-aware/v2"
+
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+initial_delay_seconds = 0.0
+max_delay_seconds = 0.0
+
+[reading]
+mode = "raw"
+decompose = true
+rewrite = true
+min_similarity = -1.0
+
+[accumulation.skill_policy]
+refine_enabled = true
+final_batch = false
+
+[maintenance]
+incremental = true
+reduce = true
+refine = true
+target_count = 4
+min_similarity = -1.0

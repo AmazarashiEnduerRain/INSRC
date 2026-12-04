@@ -1,0 +1,21 @@
+{
+  "schema_version": "insrc.text-baseline/v1",
+  "version": "1",
+  "task_id": "synthetic-arithmetic-training-v1",
+  "question": "What is 20 plus 22?",
+  "expected_answer": "42",
+  "rollouts_per_sample": 2,
+  "input_modality": "text",
+  "fixture_role": "engineering-regression",
+  "evaluation_role": "same-task-replay-not-held-out",
+  "task_metric_kind": "synthetic-fixture-exact-answer-not-vqa-score",
+  "semantic_quality_verified": false,
+  "external_calls": 0,
+  "workflow_order": ["initial-snapshot", "before", "train-0", "train-1", "accumulate", "maintain", "publish-skill", "published-snapshot", "after", "old-only-maintain", "final-snapshot"],
+  "maintenance_order": ["incremental", "reduce", "admit", "refine", "admit"],
+  "unmet_target_policy": "report-partial-and-preserve-valid-knowledge",
+  "capacity_policy": "soft-target-4-no-invented-production-hard-cap",
+  "candidate_strategy": "fixed-snapshot-bounded-topk-exact-line-gate",
+  "model_policy": "scripted-fixture-no-semantic-quality-claim",
+  "embedding_policy": "hash-fixture-not-semantic-embedding"
+}

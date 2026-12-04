@@ -1,0 +1,28 @@
+# Copy to configs/local/adapter.toml (ignored). Never put a credential in this file.
+# The endpoint/model are examples, not an enabled or verified account.
+[model]
+base_url = "https://api.openai.com/v1"
+model = "REPLACE_WITH_YOUR_MODEL"
+api_key_env = "INSRC_MODEL_API_KEY" # pragma: allowlist secret - environment name only
+max_output_tokens = 2048
+token_parameter = "max_completion_tokens"
+# Optional provider-supported controls; omitted by default:
+# temperature = 0.2
+# top_p = 1.0
+# parallel_tool_calls = false
+
+[run]
+max_steps = 8
+max_tool_calls = 8
+model_timeout_seconds = 60.0
+tool_timeout_seconds = 30.0
+allowed_tools = ["sum"]
+
+# External tools require an implementation of insrc.tools/v1; this is not a Jupyter URL.
+# Add only the tools provisioned by that service to allowed_tools.
+# [tools]
+# base_url = "http://127.0.0.1:8091"
+# allow_loopback_http = true
+# api_key_env = "INSRC_TOOLS_API_KEY"
+# deployment_id = "YOUR_IMMUTABLE_DEPLOYMENT_ID"
+# sandbox_attested = true # Only after verifying actual code isolation; see deploy/python-tools/README.md.

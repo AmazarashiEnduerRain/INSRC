@@ -1,0 +1,19 @@
+{
+  "deployment_id": "insrc-python-tools-local-v2",
+  "state_dir": "/var/lib/insrc-tool-service/state/python-tools-v2",
+  "image_id": "sha256:REPLACE_WITH_64_HEX_LOCAL_IMAGE_ID",
+  "host": "127.0.0.1",
+  "port": 8091,
+  "docker_executable": "docker",
+  "session_mode": "per_tool",
+  "session_recovery": "confirmed-reset/v1",
+  "max_sessions": 4,
+  "execution_seconds": 120.0,
+  "session_wall_seconds": 1800.0,
+  "memory_mib": 2048,
+  "cpus": 1.0,
+  "cpu_seconds": 120,
+  "pids_limit": 32,
+  "max_receipts": 4096,
+  "max_state_mib": 512
+}

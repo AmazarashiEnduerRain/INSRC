@@ -1,0 +1,392 @@
+{
+  "baseline_version": "v2",
+  "effective_config": {
+    "accumulation": {
+      "caption_budget": null,
+      "experience_budget": {
+        "max_calls": 16,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 64,
+        "max_reserved_output_tokens": 65536,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "max_images_per_sample": 32,
+      "produce_skill": true,
+      "schema_version": "insrc.learning/v1",
+      "skill_budget": {
+        "max_calls": 24,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 96,
+        "max_reserved_output_tokens": 32768,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "skill_policy": {
+        "final_batch": false,
+        "force_refine": false,
+        "refine_enabled": true,
+        "refine_min_words": 1000,
+        "required_fragments": [],
+        "schema_version": "insrc.learning/v1",
+        "type": "SkillPolicy"
+      },
+      "total_budget": null,
+      "type": "AccumulationPolicy",
+      "workers": 1
+    },
+    "actor": null,
+    "caption": null,
+    "caption_cache_profile": "content-context/v1",
+    "caption_timeout_seconds": 30.0,
+    "critique_reference_profile": "experience-reference/v2",
+    "embedding": null,
+    "experiment_usage_audit_profile": "explicit-usage-reasons/v1",
+    "feedback_profile": "rollout-reference/v4",
+    "gate": {
+      "preserve_source_lines": false,
+      "regression_cases": [],
+      "required_fragments": [],
+      "retire_authorizations": [],
+      "schema_version": "insrc.semantic-maintenance-gate/v1",
+      "type": "SemanticMaintenanceGate"
+    },
+    "generation": null,
+    "generation_budget": {
+      "max_calls": 32,
+      "max_input_bytes": 2097152,
+      "max_local_attempts": 64,
+      "max_reserved_output_tokens": 65536,
+      "schema_version": "insrc.learning/v1",
+      "timeout_seconds": 60,
+      "type": "GenerationBudget"
+    },
+    "generation_timeout_seconds": 30.0,
+    "knowledge_output_profile": "compatible/v2",
+    "learning_retry": {
+      "initial_delay_seconds": 0.0,
+      "max_attempts": 3,
+      "max_delay_seconds": 0.0,
+      "max_format_retries": 1,
+      "schema_version": "insrc.learning-retry/v1",
+      "type": "LearningRetryPolicy"
+    },
+    "maintenance": {
+      "capacity": null,
+      "cross_group_top_k": 2,
+      "embedding_timeout_seconds": 30,
+      "group_size": 8,
+      "incremental": true,
+      "incremental_min_similarity": 0.7,
+      "incremental_publish_without_neighbors": true,
+      "max_comparisons": 65536,
+      "max_embedding_calls": 64,
+      "max_embedding_input_bytes": 4194304,
+      "max_groups": 32,
+      "max_index_bytes": 4194304,
+      "max_index_entries": 1024,
+      "max_input_bytes": 262144,
+      "max_model_calls": 32,
+      "max_model_input_bytes": 2097152,
+      "max_model_output_tokens": 65536,
+      "max_pairs": 128,
+      "max_rounds": 3,
+      "max_seconds": 300,
+      "max_units": 256,
+      "min_similarity": 0.5,
+      "reduce": true,
+      "reduce_max_rounds": 3,
+      "reduce_min_similarity": 0.6,
+      "refine": true,
+      "refine_cross_group_min_similarity": 0.6,
+      "refine_max_rounds": 3,
+      "refine_min_entries": 10,
+      "schema_version": "insrc.maintenance-policy/v4",
+      "small_library_size": 16,
+      "target_bytes": null,
+      "target_count": 32,
+      "top_k": 10,
+      "type": "MaintenancePolicyV4"
+    },
+    "maintenance_prompt_profile": "policy-aware/v4",
+    "profile": "fixture",
+    "reading": {
+      "decompose": true,
+      "max_injection_bytes": 16384,
+      "min_similarity": 0.0,
+      "mode": "raw",
+      "projection": "full",
+      "rewrite": true,
+      "schema_version": "insrc.reading-policy/v4",
+      "top_k": 3,
+      "total_k": 6,
+      "type": "ReadingPolicyV4"
+    },
+    "rewrite_contract_profile": "rewrite-contract/v2",
+    "schema_version": "insrc.workflow-config/v1",
+    "step_output_tokens": {},
+    "structured_json": false
+  },
+  "fixtures": {
+    "config_sha256": "9e5bf0ccdeefdbee5f4a502bd8922d46f36e865b246ff8735b7ad243f55dbc96",
+    "fixture_id_sha256": "e58442c6d5ba1e86f5756953780576be79a02030c6d1c463b2b511f1a4133848",
+    "fixture_sha256": "7074a67a00c9788594840afe53badda035c19b8a3ae2ca74fa523451583feb50",
+    "judge_sha256": "f82e8428e8f4c70763944613342a295dfddec8a907a012fbfde87d58f261e4cf"
+  },
+  "parsers": {
+    "critique_reference_profile": "experience-reference/v2",
+    "knowledge_output_profile": "compatible/v2",
+    "operations": "text-experience-operations/v2",
+    "reading_json": "parse_reading_json/v1",
+    "rewrite_contract_profile": "rewrite-contract/v2",
+    "strict_json": "strict-json-duplicate-key-check/v1"
+  },
+  "policies": {
+    "accumulation": {
+      "caption_budget": null,
+      "experience_budget": {
+        "max_calls": 16,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 64,
+        "max_reserved_output_tokens": 65536,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "max_images_per_sample": 32,
+      "produce_skill": true,
+      "schema_version": "insrc.learning/v1",
+      "skill_budget": {
+        "max_calls": 24,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 96,
+        "max_reserved_output_tokens": 32768,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "skill_policy": {
+        "final_batch": false,
+        "force_refine": false,
+        "refine_enabled": true,
+        "refine_min_words": 1000,
+        "required_fragments": [],
+        "schema_version": "insrc.learning/v1",
+        "type": "SkillPolicy"
+      },
+      "total_budget": null,
+      "type": "AccumulationPolicy",
+      "workers": 1
+    },
+    "caption_cache_profile": "content-context/v1",
+    "execution_recipe": "workflow-session-namespaced/v1",
+    "feedback_profile": "rollout-reference/v4",
+    "gate": {
+      "preserve_source_lines": false,
+      "regression_cases": [],
+      "required_fragments": [],
+      "retire_authorizations": [],
+      "schema_version": "insrc.semantic-maintenance-gate/v1",
+      "type": "SemanticMaintenanceGate"
+    },
+    "learning_retry": {
+      "initial_delay_seconds": 0.0,
+      "max_attempts": 3,
+      "max_delay_seconds": 0.0,
+      "max_format_retries": 1,
+      "schema_version": "insrc.learning-retry/v1",
+      "type": "LearningRetryPolicy"
+    },
+    "maintenance": {
+      "capacity": null,
+      "cross_group_top_k": 2,
+      "embedding_timeout_seconds": 30,
+      "group_size": 8,
+      "incremental": true,
+      "incremental_min_similarity": 0.7,
+      "incremental_publish_without_neighbors": true,
+      "max_comparisons": 65536,
+      "max_embedding_calls": 64,
+      "max_embedding_input_bytes": 4194304,
+      "max_groups": 32,
+      "max_index_bytes": 4194304,
+      "max_index_entries": 1024,
+      "max_input_bytes": 262144,
+      "max_model_calls": 32,
+      "max_model_input_bytes": 2097152,
+      "max_model_output_tokens": 65536,
+      "max_pairs": 128,
+      "max_rounds": 3,
+      "max_seconds": 300,
+      "max_units": 256,
+      "min_similarity": 0.5,
+      "reduce": true,
+      "reduce_max_rounds": 3,
+      "reduce_min_similarity": 0.6,
+      "refine": true,
+      "refine_cross_group_min_similarity": 0.6,
+      "refine_max_rounds": 3,
+      "refine_min_entries": 10,
+      "schema_version": "insrc.maintenance-policy/v4",
+      "small_library_size": 16,
+      "target_bytes": null,
+      "target_count": 32,
+      "top_k": 10,
+      "type": "MaintenancePolicyV4"
+    },
+    "maintenance_contract": {
+      "capacity": null,
+      "cross_group_top_k": 2,
+      "embedding_timeout_seconds": 30,
+      "group_size": 8,
+      "incremental": true,
+      "incremental_min_similarity": 0.7,
+      "incremental_publish_without_neighbors": true,
+      "max_comparisons": 65536,
+      "max_embedding_calls": 64,
+      "max_embedding_input_bytes": 4194304,
+      "max_groups": 32,
+      "max_index_bytes": 4194304,
+      "max_index_entries": 1024,
+      "max_input_bytes": 262144,
+      "max_model_calls": 32,
+      "max_model_input_bytes": 2097152,
+      "max_model_output_tokens": 65536,
+      "max_pairs": 128,
+      "max_rounds": 3,
+      "max_seconds": 300,
+      "max_units": 256,
+      "min_similarity": 0.5,
+      "reduce": true,
+      "reduce_max_rounds": null,
+      "reduce_min_similarity": 0.6,
+      "refine": true,
+      "refine_cross_group_min_similarity": 0.6,
+      "refine_max_rounds": null,
+      "refine_min_entries": 10,
+      "schema_version": "insrc.maintenance-policy/v4",
+      "small_library_size": 16,
+      "target_bytes": null,
+      "target_count": 32,
+      "top_k": 10,
+      "type": "MaintenancePolicyV4"
+    },
+    "maintenance_prompt_profile": "policy-aware/v4",
+    "multimodal": {
+      "max_image_bytes": 8388608,
+      "max_images": 16,
+      "max_request_bytes": 33554432,
+      "max_total_image_bytes": 16777216,
+      "schema_version": "insrc.learning/v1",
+      "type": "MultimodalPolicy"
+    },
+    "reading": {
+      "decompose": true,
+      "max_injection_bytes": 16384,
+      "min_similarity": 0.0,
+      "mode": "raw",
+      "projection": "full",
+      "rewrite": true,
+      "schema_version": "insrc.reading-policy/v4",
+      "top_k": 3,
+      "total_k": 6,
+      "type": "ReadingPolicyV4"
+    },
+    "reading_contract": {
+      "decompose": true,
+      "max_injection_bytes": 16384,
+      "min_similarity": 0.0,
+      "mode": "raw",
+      "projection": "full",
+      "rewrite": true,
+      "schema_version": "insrc.reading-policy/v4",
+      "top_k": 3,
+      "total_k": 6,
+      "type": "ReadingPolicyV4"
+    },
+    "usage_audit_profile": "explicit-usage-reasons/v1",
+    "usage_version": "experiment-observed-usage/v3"
+  },
+  "prompts": {
+    "adapt": {
+      "sha256": "2c12ea5fd80eac1a63967fdd827407dbca7e9836a8103db7c41980d3dd10c2a5",
+      "version": "multimodal-reading/v4"
+    },
+    "caption": {
+      "sha256": "523a560cb121c4c4557d4c3a5edb7bf9ab330947360549eee178613db08524fb",
+      "version": "text-accumulation/v1"
+    },
+    "critique": {
+      "sha256": "34689fcad0b4120d8d5b3e11a31e75ad9a110e80549629868e13da32e3353f01",
+      "version": "rollout-reference-feedback/v4+knowledge-output/v2"
+    },
+    "decompose": {
+      "sha256": "7f92cc8b8713d63e6e3db3b0330e270dccd47d8508985aa31462ae739508e489",
+      "version": "multimodal-reading/v4"
+    },
+    "extract": {
+      "sha256": "a93773ebe06b01a8410b5ce187a04d67e87c209ef345716e84576b2754360472",
+      "version": "rollout-reference-feedback/v4+knowledge-output/v2"
+    },
+    "maintenance_incremental": {
+      "sha256": "196b8b48e0007f2a7cd054576a26a1858a74eb9ee3525992391a1c9d1130bb84",
+      "version": "policy-aware-maintenance/v4"
+    },
+    "maintenance_reduce": {
+      "sha256": "0b8c98c48ba56b39f4d0d3668e9525607cc2e5c1bf0634d1879b871283ac1c47",
+      "version": "policy-aware-maintenance/v4"
+    },
+    "maintenance_refine": {
+      "sha256": "4681760f8d35b53e49a82d3c58294638077af5ee5cde128976cc66ed3e630465",
+      "version": "policy-aware-maintenance/v4"
+    },
+    "merge": {
+      "sha256": "9884f2b3b0833f11c80d8b23a4a544f5667f68e7c834e26c86672443e1afa80d",
+      "version": "text-knowledge/v2+knowledge-output/v2"
+    },
+    "refine": {
+      "sha256": "2d1f0ddc0956afaed44b7197680469b5b42f89018b985d1533e4cefdaad2a876",
+      "version": "text-knowledge/v2+knowledge-output/v2"
+    },
+    "rewrite": {
+      "sha256": "65a946e98c0fa9b8f1c8cb5e60f7a2e1771df30c936540c9f85cc760c2560117",
+      "version": "multimodal-reading/v4"
+    },
+    "summary": {
+      "sha256": "aa0f61ff3a0758616a527f832cb91228c63f58e65ae63ab6e84515f1fb1f12b0",
+      "version": "rollout-reference-feedback/v4"
+    }
+  },
+  "schema_version": "insrc.baseline-contract/v2",
+  "schemas": [
+    "insrc.adapter-config/v1",
+    "insrc.baseline-contract/v2",
+    "insrc.baseline-fixture/v2",
+    "insrc.baseline-report/v2",
+    "insrc.benchmark-prepared/v1",
+    "insrc.benchmark-selection/v1",
+    "insrc.embedding-config/v1",
+    "insrc.evaluation/v2",
+    "insrc.experiment-prepared/v1",
+    "insrc.experiment-selection/v1",
+    "insrc.experiment-shard/v1",
+    "insrc.experiment/v1",
+    "insrc.generation-correction-policy/v1",
+    "insrc.judge/v2",
+    "insrc.knowledge/v1",
+    "insrc.learning-images/v2",
+    "insrc.learning-retry/v1",
+    "insrc.learning/v1",
+    "insrc.maintenance-policy/v4",
+    "insrc.model-io/v3",
+    "insrc.reading-policy/v4",
+    "insrc.runtime.projection/v5",
+    "insrc.runtime/v2",
+    "insrc.scheduler/v1",
+    "insrc.semantic-maintenance-gate/v1",
+    "insrc.workflow-config/v1",
+    "insrc.workflow-request/v1"
+  ]
+}

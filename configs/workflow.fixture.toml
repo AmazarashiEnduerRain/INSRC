@@ -1,0 +1,17 @@
+# Deterministic engineering fixture. This actor accepts only "What is 20 plus 22?".
+[workflow]
+profile = "fixture"
+
+[reading]
+mode = "raw"
+min_similarity = -1.0
+
+[accumulation.skill_policy]
+final_batch = true
+
+[maintenance]
+incremental = true
+reduce = true
+refine = true
+target_count = 4
+min_similarity = -1.0

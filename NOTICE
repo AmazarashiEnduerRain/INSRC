@@ -1,0 +1,33 @@
+INSRC — source and license decisions
+Recorded: 2026-09-15, stage 2.1; updated for public release: 2026-12-04
+
+Reference project:
+  XSkill: Continual Learning from Experience and Skills in Multimodal Agents
+  https://github.com/XSkill-Agent/XSkill
+  Local reference HEAD: 7239437ee80d3bc99ea1ddef52cb91d4b74c97f4
+  The reference working tree evaluated during design contained local changes
+  beyond this HEAD; source provenance and adaptation boundaries are summarized in this NOTICE
+  and the top-level README.
+
+The user confirmed on 2026-09-15 that XSkill is licensed under the MIT License.
+This is the project's accepted basis for selective reuse and adaptation.
+The earlier local audit did not locate the upstream license text; this records
+the basis of the decision, not an independent verification of the upstream site.
+
+When incorporating XSkill code or prompts, preserve the applicable upstream
+copyright notice and complete MIT permission notice with the incorporated
+material. Record the source path, exact version/hash, destination and changes
+in this NOTICE or the repository's attribution documentation. Do not invent a copyright holder or derive one
+from the paper's author list. Do not treat the absence of a local LICENSE file
+as revoking the user's MIT confirmation or requiring a wholesale rewrite.
+
+Throughout Phase 2, INSRC's architecture, runtime, adapters, knowledge store,
+and prompts were written independently with reference to XSkill's design and
+compatibility boundaries; no upstream XSkill product code or prompt text was
+copied verbatim into the released codebase.
+
+INSRC's own code and documentation in this repository are licensed under the
+MIT License (see LICENSE). This NOTICE does not replace upstream license
+notices. Third-party dependencies, data, benchmark assets and model services
+require their own applicable terms; neither INSRC's nor XSkill's MIT license
+grants rights to external datasets or services.

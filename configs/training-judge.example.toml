@@ -1,0 +1,13 @@
+# One explicit training judge. No fallback: unavailable assessments remain unknown.
+# Use kind="exact" without [primary.model] only for literal synthetic tests.
+[primary]
+kind = "openai-compatible"
+timeout_seconds = 120.0
+retry_transient = true
+
+[primary.model]
+base_url = "https://provider.example/v1"
+model = "replace-judge-model"
+api_key_env = "INSRC_JUDGE_API_KEY" # pragma: allowlist secret
+max_output_tokens = 1024
+token_parameter = "max_completion_tokens"

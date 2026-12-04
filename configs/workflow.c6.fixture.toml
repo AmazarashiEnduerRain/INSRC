@@ -1,0 +1,49 @@
+# C6 public fixture template (new operation identities only; zero provider calls).
+[workflow]
+profile = "fixture"
+feedback_profile = "rollout-reference/v4"
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "policy-aware/v4"
+critique_reference_profile = "experience-reference/v2"
+rewrite_contract_profile = "rewrite-contract/v2"
+experiment_usage_audit_profile = "explicit-usage-reasons/v1"
+caption_cache_profile = "content-context/v1"
+# Aligned with XSkill per-batch Skill update by omitting experiment_skill_build_profile.
+# Optional: set experiment_skill_build_profile = "after-all-batches/v1" to build one global Skill
+# after all training batches complete (capped at 128 samples AND 128 selected trajectories).
+
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+
+[reading]
+profile = "multimodal/v4"
+mode = "raw"
+decompose = true
+rewrite = true
+
+[maintenance]
+profile = "xskill-aligned/v4"
+incremental_min_similarity = 0.70
+reduce_min_similarity = 0.60
+refine_cross_group_min_similarity = 0.60
+top_k = 10
+incremental_publish_without_neighbors = true
+refine_min_entries = 10
+reduce_max_rounds = 3
+refine_max_rounds = 3
+
+[gate]
+# G3 route: restore semantic consolidation/synthesis via semantic-maintenance/v1 + policy-aware/v4.
+# Legacy semantic-gate/v1 remains available separately for strict verbatim source-block replay.
+mode = "semantic-maintenance/v1"
+
+[accumulation.skill_policy]
+final_batch = false
+force_refine = false
+refine_min_words = 1000
+
+[accumulation.skill_budget]
+max_calls = 24
+max_local_attempts = 96
+max_reserved_output_tokens = 32768

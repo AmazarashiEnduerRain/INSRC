@@ -1,0 +1,50 @@
+# Frozen C6 Baseline v2 offline fixture configuration; zero provider calls.
+[workflow]
+profile = "fixture"
+feedback_profile = "rollout-reference/v4"
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "policy-aware/v4"
+critique_reference_profile = "experience-reference/v2"
+rewrite_contract_profile = "rewrite-contract/v2"
+experiment_usage_audit_profile = "explicit-usage-reasons/v1"
+caption_cache_profile = "content-context/v1"
+
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+initial_delay_seconds = 0.0
+max_delay_seconds = 0.0
+
+[reading]
+profile = "multimodal/v4"
+mode = "raw"
+decompose = true
+rewrite = true
+
+[maintenance]
+profile = "xskill-aligned/v4"
+incremental_min_similarity = 0.70
+reduce_min_similarity = 0.60
+refine_cross_group_min_similarity = 0.60
+top_k = 10
+incremental_publish_without_neighbors = true
+refine_min_entries = 10
+reduce_max_rounds = 3
+refine_max_rounds = 3
+incremental = true
+reduce = true
+refine = true
+target_count = 32
+
+[gate]
+mode = "semantic-maintenance/v1"
+
+[accumulation.skill_policy]
+final_batch = false
+force_refine = false
+refine_min_words = 1000
+
+[accumulation.skill_budget]
+max_calls = 24
+max_local_attempts = 96
+max_reserved_output_tokens = 32768

@@ -1,0 +1,56 @@
+# Copy and edit locally. Never put credential VALUES in this file.
+# Actor configuration path is relative to this file, not the working directory.
+[workflow]
+profile = "openai"
+actor_config = "adapter.example.toml"
+# HTTP request deadlines. Scope timeout_seconds in generation/accumulation budgets
+# independently cap the same calls; set both layers for slow models.
+generation_timeout_seconds = 120.0
+caption_timeout_seconds = 120.0
+# Opt in only when the provider supports response_format={type="json_object"}.
+# Targets critique and Experience maintenance; SOP and caption remain normal text.
+structured_json = false
+
+# One shared knowledge model for summary, critique, SOP extract/merge/refine and maintenance.
+[generation]
+base_url = "https://provider.example/v1"
+model = "replace-knowledge-model"
+api_key_env = "INSRC_KNOWLEDGE_API_KEY" # pragma: allowlist secret
+max_output_tokens = 4096
+token_parameter = "max_completion_tokens"
+
+# Optional [caption] with ModelConfig fields; defaults to [generation].
+# Caption has a separate ledger; it is outside the knowledge budget unless total_budget is set.
+
+[embedding]
+base_url = "https://provider.example/v1"
+model = "replace-embedding-model"
+model_version = "replace-deployment-version"
+dimensions = 1536
+api_key_env = "INSRC_EMBEDDING_API_KEY" # pragma: allowlist secret
+
+[reading]
+mode = "raw"
+min_similarity = 0.0
+
+[accumulation.skill_policy]
+final_batch = true
+
+[maintenance]
+incremental = true
+reduce = true
+refine = true
+# Soft targets and hard capacity are optional; choose them for the actual workload.
+# Use target_count / target_bytes for soft targets; maintenance.capacity accepts
+# max_entries / max_text_bytes for transaction-checked hard bounds.
+
+[step_output_tokens]
+caption = 1024
+summary = 2048
+critique = 2048
+extract = 4096
+merge = 4096
+refine = 4096
+maintenance_incremental = 4096
+maintenance_reduce = 4096
+maintenance_refine = 4096

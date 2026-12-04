@@ -1,0 +1,24 @@
+# Offline engineering fixture: every sample must ask "What is 20 plus 22?" with no images.
+# For real TIR data copy workflow.knowledge-loop.example.toml and configure local model/tool roles.
+# CLI scheduling and publication policies are frozen in the experiment manifest.
+[workflow]
+profile = "fixture"
+feedback_profile = "rollout/v1"
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "policy-aware/v2"
+
+[reading]
+mode = "raw"
+min_similarity = -1.0
+
+[accumulation.skill_policy]
+refine_enabled = true
+# Actual final_batch comes from the final manifest batch, not a global override.
+final_batch = false
+
+[maintenance]
+incremental = true
+reduce = true
+refine = true
+target_count = 4
+min_similarity = -1.0

@@ -1,0 +1,7 @@
+{
+  "schema_version": "insrc.workflow-request/v1",
+  "operation_id": "a341bd66-dbd5-41a3-8139-72906ecfa511",
+  "action": "infer",
+  "question": "What is 20 plus 22?",
+  "external_task_id": "synthetic-arithmetic/v1"
+}

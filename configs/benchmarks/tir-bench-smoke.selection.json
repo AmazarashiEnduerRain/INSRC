@@ -1,0 +1,34 @@
+{
+  "dataset": "TIR-Bench",
+  "dataset_revision": "48c9845db694537a52945f07ff5793dad1c9e929",
+  "image_hashes": [
+    {
+      "path": "TIR-Bench/data/maze/61.png",
+      "schema_version": "insrc.evaluation/v1",
+      "sha256": "7293744ee8232f3e53fb3aadeb3fbb1806952c485dc54d1e06732fb159d30366",
+      "type": "ImageInput"
+    },
+    {
+      "path": "TIR-Bench/data/contrast/39_low.png",
+      "schema_version": "insrc.evaluation/v1",
+      "sha256": "9bf1689cefb9e0846ff658032d7078583e3b824eaca3ac7e8bd79fd289d74152",
+      "type": "ImageInput"
+    }
+  ],
+  "ks": [
+    1
+  ],
+  "license_notice": "Official Agents-X/TIR-Bench dataset card declares apache-2.0 at revision ae9976e81e86c4797fd0d28f9119393b37d9d006. Author mirror DjangoJungle/TIR-Bench has no separate license declaration. Preserve upstream terms and source-media notices; XSkill MIT does not license these data.",
+  "purpose": "smoke",
+  "rollouts": 1,
+  "sample_ids": [
+    "maze_1112",
+    "contrast_603"
+  ],
+  "schema_version": "insrc.benchmark-selection/v1",
+  "selection_rule": "First source-order item from maze, then contrast; fixed before running any model. Not the exact XSkill paper train/test split.",
+  "source_sha256": "8568d4c7117ca9ce2002259e9f5a485bc22bae4f12a5b9ab12af322f0dafab89",
+  "source_url": "https://huggingface.co/datasets/DjangoJungle/TIR-Bench/resolve/48c9845db694537a52945f07ff5793dad1c9e929/val_shuffled.json",
+  "split": "development-smoke",
+  "type": "BenchmarkSelection"
+}

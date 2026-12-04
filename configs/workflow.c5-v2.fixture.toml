@@ -1,0 +1,43 @@
+# New operation identities only. Deterministic local fixture, no provider calls.
+[workflow]
+profile = "fixture"
+feedback_profile = "rollout-reference/v2"
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "semantic-gate/v1"
+critique_reference_profile = "experience-reference/v1"
+rewrite_contract_profile = "rewrite-contract/v1"
+experiment_usage_audit_profile = "explicit-usage-reasons/v1"
+experiment_skill_build_profile = "after-all-batches/v1"
+
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+
+[reading]
+profile = "multimodal/v3"
+mode = "raw"
+decompose = true
+rewrite = true
+
+[maintenance]
+profile = "xskill-neighborhoods/v3"
+incremental_min_similarity = 0.70
+reduce_min_similarity = 0.60
+top_k = 10
+reduce_max_rounds = 3
+refine_max_rounds = 3
+
+[gate]
+mode = "semantic-gate/v1"
+
+[accumulation.skill_policy]
+final_batch = false
+force_refine = false
+refine_min_words = 1000
+
+# One final global scope, not one fresh allowance per sample or retry.
+# This fixture's explicit allowance covers at most 17 sample extracts plus merge/refine.
+[accumulation.skill_budget]
+max_calls = 24
+max_local_attempts = 96
+max_reserved_output_tokens = 32768

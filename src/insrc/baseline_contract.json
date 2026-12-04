@@ -1,0 +1,240 @@
+{
+  "effective_config": {
+    "accumulation": {
+      "caption_budget": null,
+      "experience_budget": {
+        "max_calls": 16,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 64,
+        "max_reserved_output_tokens": 65536,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "max_images_per_sample": 32,
+      "produce_skill": true,
+      "schema_version": "insrc.learning/v1",
+      "skill_budget": {
+        "max_calls": 12,
+        "max_input_bytes": 2097152,
+        "max_local_attempts": 64,
+        "max_reserved_output_tokens": 32768,
+        "schema_version": "insrc.learning/v1",
+        "timeout_seconds": 60,
+        "type": "GenerationBudget"
+      },
+      "skill_policy": {
+        "final_batch": true,
+        "force_refine": false,
+        "refine_enabled": true,
+        "refine_min_words": 1000,
+        "required_fragments": [],
+        "schema_version": "insrc.learning/v1",
+        "type": "SkillPolicy"
+      },
+      "total_budget": null,
+      "type": "AccumulationPolicy",
+      "workers": 1
+    },
+    "actor": null,
+    "caption": null,
+    "caption_timeout_seconds": 30.0,
+    "embedding": null,
+    "gate": {
+      "preserve_source_lines": true,
+      "regression_cases": [],
+      "required_fragments": [],
+      "retire_authorizations": [],
+      "schema_version": "insrc.learning/v1",
+      "type": "TextGatePolicy"
+    },
+    "generation": null,
+    "generation_budget": {
+      "max_calls": 32,
+      "max_input_bytes": 2097152,
+      "max_local_attempts": 64,
+      "max_reserved_output_tokens": 65536,
+      "schema_version": "insrc.learning/v1",
+      "timeout_seconds": 60,
+      "type": "GenerationBudget"
+    },
+    "generation_timeout_seconds": 30.0,
+    "maintenance": {
+      "capacity": null,
+      "cross_group_top_k": 2,
+      "embedding_timeout_seconds": 30,
+      "group_size": 8,
+      "incremental": true,
+      "max_comparisons": 65536,
+      "max_embedding_calls": 64,
+      "max_embedding_input_bytes": 4194304,
+      "max_groups": 32,
+      "max_index_bytes": 4194304,
+      "max_index_entries": 1024,
+      "max_input_bytes": 262144,
+      "max_model_calls": 32,
+      "max_model_input_bytes": 2097152,
+      "max_model_output_tokens": 65536,
+      "max_pairs": 128,
+      "max_rounds": 3,
+      "max_seconds": 300,
+      "max_units": 256,
+      "min_similarity": -1.0,
+      "reduce": true,
+      "refine": true,
+      "schema_version": "insrc.learning/v1",
+      "small_library_size": 16,
+      "target_bytes": null,
+      "target_count": 4,
+      "top_k": 3,
+      "type": "MaintenancePolicy"
+    },
+    "profile": "fixture",
+    "reading": {
+      "decompose": false,
+      "max_injection_bytes": 16384,
+      "min_similarity": -1.0,
+      "mode": "raw",
+      "projection": "full",
+      "rewrite": false,
+      "schema_version": "insrc.learning/v1",
+      "top_k": 3,
+      "total_k": 6,
+      "type": "ReadingPolicy"
+    },
+    "schema_version": "insrc.workflow-config/v1",
+    "step_output_tokens": {},
+    "structured_json": false
+  },
+  "prompts": {
+    "adapt": {
+      "digest": "2da986e78f6b70a09e8912f8a4fae355f4bebe4fc3ff1231476775b7edcbf81f",
+      "version": "text-knowledge/v2"
+    },
+    "caption": {
+      "digest": "523a560cb121c4c4557d4c3a5edb7bf9ab330947360549eee178613db08524fb",
+      "version": "text-accumulation/v1"
+    },
+    "critique": {
+      "digest": "f972ad75dbc08edd357a93e05cd60cb4693ddae056f9fdd295b8bd5a98cc246c",
+      "version": "text-accumulation/v1"
+    },
+    "decompose": {
+      "digest": "90ddad3c5bfab77e9b8da027aded6f443bb3ddcbf25d2e8f850a35104d1f3eae",
+      "version": "text-knowledge/v2"
+    },
+    "extract": {
+      "digest": "6badcbb8b688ed03f4d44580be96f11cb0525ef8ff4aa5011d2f573acd56426c",
+      "version": "text-knowledge/v2"
+    },
+    "maintenance_incremental": {
+      "digest": "e0ce4211f8aaa1bef472a557be198cd845ad83dc60656034b39ee1be1857adaa",
+      "version": "text-maintenance/v1"
+    },
+    "maintenance_reduce": {
+      "digest": "b85cc0dd58775c784c6d53b8900dc92c1d452e4d4127258aa20d58651aa5ce60",
+      "version": "text-maintenance/v1"
+    },
+    "maintenance_refine": {
+      "digest": "1b60b486015fa4946f9dd0cc2abb56ab288908a704604455f3c95c40c4a7b5ed",
+      "version": "text-maintenance/v1"
+    },
+    "merge": {
+      "digest": "67b0739b0189c1af39c1907c43d197bf75130ba87a1ce58d2682a9b6a0b30c8d",
+      "version": "text-knowledge/v2"
+    },
+    "refine": {
+      "digest": "78956e5c4b0a22d7427bdcb17e955d94208732e8e13b242f9f9b2c46b70cf27d",
+      "version": "text-knowledge/v2"
+    },
+    "rewrite": {
+      "digest": "9d84c8b15e94d7267b3bb4252a8c6b9617356e5270cf84463bf569028014aa31",
+      "version": "text-knowledge/v2"
+    },
+    "summary": {
+      "digest": "a5117bed3b7b23fefad4336cf1f280b8e045bff586a72245c5f6edf0212fd443",
+      "version": "text-accumulation/v1"
+    }
+  },
+  "schemas": {
+    "ExperienceRevision": {
+      "fields": {
+        "created_at": "<class 'datetime.datetime'>",
+        "experience_id": "<class 'uuid.UUID'>",
+        "import_sources": "tuple[insrc.knowledge.contracts.ImportSource, ...]",
+        "parent_revision_ids": "tuple[uuid.UUID, ...]",
+        "producer": "<class 'insrc.knowledge.contracts.Producer'>",
+        "revision_id": "<class 'uuid.UUID'>",
+        "source_event_refs": "tuple[uuid.UUID, ...]",
+        "text": "<class 'str'>"
+      },
+      "version": "insrc.knowledge/v1"
+    },
+    "KnowledgeArtifact": {
+      "fields": {
+        "artifact_id": "<class 'str'>",
+        "body_json": "<class 'str'>",
+        "kind": "<class 'str'>",
+        "parents": "tuple[str, ...]"
+      },
+      "version": "insrc.learning/v1"
+    },
+    "KnowledgeModelPrepared": {
+      "fields": {
+        "adapter": "<class 'str'>",
+        "adapter_version": "<class 'str'>",
+        "effective_config_json": "<class 'str'>",
+        "images": "tuple[insrc.domain.model_io.ImageTransform, ...]",
+        "injection_bytes": "<class 'int'>",
+        "injection_recipe": "<class 'str'>",
+        "injection_sha256": "<class 'str'>",
+        "reading": "<class 'insrc.domain.contracts.ArtifactRef'>",
+        "request_bytes": "<class 'int'>",
+        "request_sha256": "<class 'str'>",
+        "selected_ids": "tuple[str, ...]"
+      },
+      "version": "insrc.model-io/v2"
+    },
+    "KnowledgeSnapshot": {
+      "fields": {
+        "entries": "tuple[insrc.knowledge.contracts.SnapshotEntry, ...]",
+        "snapshot_id": "<class 'str'>",
+        "store_id": "<class 'uuid.UUID'>"
+      },
+      "version": "insrc.knowledge/v1"
+    },
+    "RunContext": {
+      "fields": {
+        "config": "<class 'insrc.domain.contracts.RunConfig'>",
+        "external_task_id": "<class 'str'>",
+        "input": "<class 'insrc.domain.contracts.Message'>",
+        "model_id": "<class 'str'>",
+        "model_version": "<class 'str'>",
+        "prompt_version": "<class 'str'>",
+        "run_id": "<class 'uuid.UUID'>"
+      },
+      "version": "insrc.runtime/v1"
+    },
+    "RunStartedKnowledge": {
+      "fields": {
+        "context": "<class 'insrc.domain.contracts.RunContext'>",
+        "reading": "<class 'insrc.domain.contracts.ArtifactRef'>"
+      },
+      "version": "insrc.runtime-knowledge/v1"
+    },
+    "SkillRevision": {
+      "fields": {
+        "created_at": "<class 'datetime.datetime'>",
+        "experience_refs": "tuple[insrc.knowledge.contracts.SnapshotEntry, ...]",
+        "output_artifact_id": "<class 'str'>",
+        "parent_revision_id": "uuid.UUID | None",
+        "producer": "<class 'str'>",
+        "revision_id": "<class 'uuid.UUID'>",
+        "skill_id": "<class 'uuid.UUID'>",
+        "sop_ids": "tuple[str, ...]",
+        "trajectory_ids": "tuple[str, ...]"
+      },
+      "version": "insrc.learning/v1"
+    }
+  }
+}

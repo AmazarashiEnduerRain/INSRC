@@ -1,0 +1,78 @@
+[build-system]
+requires = ["hatchling==1.32.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "insrc"
+version = "0.1.0.dev0"
+description = "An incremental, traceable foundation for interactive VQA agents."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = [
+    "httpx==0.28.1",
+    "pillow==12.3.0",
+]
+
+[project.scripts]
+insrc = "insrc.cli:main"
+
+[dependency-groups]
+dev = [
+    "detect-secrets>=1.5,<2",
+    "hatchling==1.32.0",
+    "mypy==2.3.1",
+    "pytest==9.1.1",
+    "ruff==0.16.7",
+    "uv==0.12.15",
+]
+
+[tool.uv]
+required-version = "==0.12.15"
+python-downloads = "never"
+cache-dir = ".cache/uv"
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/insrc"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "src", "tests", "scripts", "configs", "deploy", "pyproject.toml", "uv.lock",
+    ".python-version", ".gitignore", ".editorconfig", ".gitattributes", "README.md", "README.zh-CN.md", "LICENSE", "NOTICE",
+    "docs/experiments/TIR_BENCH_ALIGNMENT.md",
+]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src"]
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Fixed argument lists, shell=False; executables come from the active environment.
+"scripts/*.py" = ["S603"]
+"tests/**/*.py" = ["S101", "S603"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src", "scripts", "tests"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "--strict-config", "--strict-markers", "-ra"]
+filterwarnings = ["error"]
+tmp_path_retention_count = 2

@@ -1,0 +1,29 @@
+# Copy to configs/local/benchmarks/actor.toml and configure the provider.
+# Fixed engineering smoke profile, not the full paper reproduction profile.
+[model]
+base_url = "https://api.openai.com/v1"
+model = "REPLACE_WITH_YOUR_VISION_MODEL"
+api_key_env = "INSRC_MODEL_API_KEY" # pragma: allowlist secret - environment name only
+max_output_tokens = 8192
+token_parameter = "max_completion_tokens"
+temperature = 0.6
+top_p = 1.0
+parallel_tool_calls = false
+
+[run]
+max_steps = 20
+max_tool_calls = 1
+model_timeout_seconds = 120.0
+# Allow the service's 120s execution deadline plus confirmed container cleanup.
+tool_timeout_seconds = 150.0
+allowed_tools = ["code_interpreter"]
+
+[tools]
+base_url = "http://127.0.0.1:8091"
+allow_loopback_http = true
+api_key_env = "INSRC_TOOLS_API_KEY" # pragma: allowlist secret - environment name only
+deployment_id = "REPLACE_WITH_VERIFIED_ISOLATED_DEPLOYMENT_ID"
+sandbox_attested = false # Enable only after verifying an isolated backend; see deploy/python-tools/README.md.
+
+[interaction]
+profile = "xskill-tir/v2"

@@ -1,0 +1,17 @@
+{
+  "schema_version": "insrc.baseline-fixture/v2",
+  "version": "2",
+  "question": "What is 20 plus 22?",
+  "expected_answer": "42",
+  "train_sample_ids": ["c6-b1-s1", "c6-b1-s2", "c6-b2-s1", "c6-b2-s2"],
+  "eval_sample_ids": ["c6-eval-1", "c6-eval-2"],
+  "batch_size": 2,
+  "rollouts": 1,
+  "caption_probe_rollouts": 2,
+  "input_modality": "text-plus-offline-multimodal-probe",
+  "fixture_role": "engineering-regression-and-freeze-probe",
+  "evaluation_role": "same-task-replay-not-held-out",
+  "task_metric_kind": "synthetic-fixture-exact-answer-not-vqa-score",
+  "semantic_quality_verified": false,
+  "external_calls": 0
+}

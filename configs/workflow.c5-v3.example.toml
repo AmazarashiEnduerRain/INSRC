@@ -1,0 +1,101 @@
+# C5 v3 opt-in example; new experiment IDs and stores only.
+# Copy alongside configured actor.toml and training-judge.toml.
+# Never modify an existing operation's config or use evaluation references for training.
+[workflow]
+profile = "openai"
+actor_config = "actor.toml"
+training_judge_config = "training-judge.toml"
+feedback_profile = "rollout-reference/v3"
+experiment_usage_audit_profile = "explicit-usage-reasons/v1"
+critique_reference_profile = "experience-reference/v1"
+rewrite_contract_profile = "rewrite-contract/v1"
+# Aligned with XSkill per-batch Skill update by omitting experiment_skill_build_profile.
+# Optional: set experiment_skill_build_profile = "after-all-batches/v1" to build one global Skill
+# after all training batches complete (capped at 128 samples AND 128 selected trajectories).
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "policy-aware/v3"
+generation_timeout_seconds = 120.0
+caption_timeout_seconds = 120.0
+# Optional for NEW operations only; omit to retain old observer timeout behavior.
+# caption_observer_timeout_seconds = 120.0
+# Enable only if the provider supports response_format=json_object.
+# Applies to reading decompose/rewrite, critique, and Experience maintenance.
+structured_json = true
+
+# Opt-in C4 protocol. Enabling this changes the operation/experiment identity.
+# Each child is charged to the original scopes; parent budgets are not enlarged.
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+initial_delay_seconds = 0.25
+max_delay_seconds = 2.0
+
+[generation]
+base_url = "https://provider.example/v1"
+model = "replace-vision-knowledge-model"
+api_key_env = "INSRC_KNOWLEDGE_API_KEY" # pragma: allowlist secret
+max_output_tokens = 4096
+token_parameter = "max_completion_tokens"
+
+[embedding]
+base_url = "https://provider.example/v1"
+model = "replace-embedding-model"
+model_version = "replace-deployment-version"
+dimensions = 1536 # Replace with the deployment's actual dimensions.
+api_key_env = "INSRC_EMBEDDING_API_KEY" # pragma: allowlist secret
+
+[reading]
+profile = "multimodal/v3"
+mode = "raw"
+decompose = true
+rewrite = true
+top_k = 3
+total_k = 6
+min_similarity = 0.0
+
+[accumulation.skill_policy]
+# Refine Skill only above the word threshold unless explicitly forced.
+final_batch = false
+refine_min_words = 1000
+
+[maintenance]
+profile = "xskill-aligned/v4"
+incremental_min_similarity = 0.70
+reduce_min_similarity = 0.60
+refine_cross_group_min_similarity = 0.60
+top_k = 10
+incremental_publish_without_neighbors = true
+refine_min_entries = 10
+reduce_max_rounds = 3
+refine_max_rounds = 3
+incremental = true
+reduce = true
+refine = true
+# reduce requires a target or capacity pressure; enabling it alone does not force loss.
+# Set target_count/target_bytes to workload-specific soft targets when needed.
+
+[gate]
+# G3 route: enables genuine semantic consolidation/compression under policy-aware/v3
+# fidelity redlines. Legacy semantic-gate/v1 stays available separately for strict
+# complete-source-block preservation; whether an independent LLM reviewer (G2) is needed
+# depends on fresh real-model validation outcomes.
+mode = "semantic-maintenance/v1"
+
+[step_output_tokens]
+caption = 1024
+summary = 2048
+critique = 2048
+extract = 4096
+merge = 4096
+refine = 4096
+decompose = 1024
+rewrite = 4096
+maintenance_incremental = 4096
+maintenance_reduce = 4096
+maintenance_refine = 4096
+
+# Skill budget covers sample extracts + merge/refine and their retries.
+[accumulation.skill_budget]
+max_calls = 24
+max_local_attempts = 96
+max_reserved_output_tokens = 65536

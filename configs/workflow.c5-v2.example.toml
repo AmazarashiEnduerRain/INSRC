@@ -1,0 +1,102 @@
+# C5 v2 opt-in example; new experiment IDs and stores only.
+# New-operation example. Copy alongside configured actor.toml and training-judge.toml.
+# Never modify an existing operation's config or use evaluation references for training.
+[workflow]
+profile = "openai"
+actor_config = "actor.toml"
+training_judge_config = "training-judge.toml"
+feedback_profile = "rollout-reference/v2"
+experiment_skill_build_profile = "after-all-batches/v1"
+experiment_usage_audit_profile = "explicit-usage-reasons/v1"
+critique_reference_profile = "experience-reference/v1"
+rewrite_contract_profile = "rewrite-contract/v1"
+# Versioned output validation and prompts; use new operation IDs when enabling.
+knowledge_output_profile = "compatible/v2"
+maintenance_prompt_profile = "semantic-gate/v1"
+generation_timeout_seconds = 120.0
+caption_timeout_seconds = 120.0
+# Gateway timeout above does not replace the observer executor's legacy 60s deadline.
+# Optional for NEW operations only; omit to retain old identities and behavior.
+# This adds no hard caption call/token budget; the parent job ceiling still applies.
+# Mutually exclusive with [accumulation.caption_budget]. Both deadlines apply.
+# caption_observer_timeout_seconds = 120.0
+# Enable only if the provider supports response_format=json_object.
+# Applies to reading decompose/rewrite, critique, and Experience maintenance.
+structured_json = true
+
+# Opt-in C4 protocol. Enabling this changes the operation/experiment identity.
+# Each child is charged to the original scopes; parent budgets are not enlarged.
+[learning_retry]
+max_attempts = 3
+max_format_retries = 1
+initial_delay_seconds = 0.25
+max_delay_seconds = 2.0
+
+[generation]
+base_url = "https://provider.example/v1"
+model = "replace-vision-knowledge-model"
+api_key_env = "INSRC_KNOWLEDGE_API_KEY" # pragma: allowlist secret
+max_output_tokens = 4096
+token_parameter = "max_completion_tokens"
+
+[embedding]
+base_url = "https://provider.example/v1"
+model = "replace-embedding-model"
+model_version = "replace-deployment-version"
+dimensions = 1536 # Replace with the deployment's actual dimensions.
+api_key_env = "INSRC_EMBEDDING_API_KEY" # pragma: allowlist secret
+
+[reading]
+profile = "multimodal/v3"
+mode = "raw"
+decompose = true
+rewrite = true
+top_k = 3
+total_k = 6
+min_similarity = 0.0
+
+[accumulation.skill_policy]
+# Post-training mode ignores per-batch final flags and refines only above the word threshold.
+# force_refine and configured final_batch must remain false.
+final_batch = false
+refine_min_words = 1000
+
+[maintenance]
+profile = "xskill-neighborhoods/v3"
+incremental_min_similarity = 0.70
+reduce_min_similarity = 0.60
+top_k = 10
+reduce_max_rounds = 3
+refine_max_rounds = 3
+incremental = true
+reduce = true
+refine = true
+# reduce requires a target or capacity pressure; enabling it alone does not force loss.
+# Set target_count/target_bytes to workload-specific soft targets when needed.
+
+[gate]
+# Requires complete source blocks before Experience publication.
+# This gate does not prove source truth or Skill semantic quality.
+mode = "semantic-gate/v1"
+
+[step_output_tokens]
+caption = 1024
+summary = 2048
+critique = 2048
+extract = 4096
+merge = 4096
+refine = 4096
+decompose = 1024
+rewrite = 4096
+maintenance_incremental = 4096
+maintenance_reduce = 4096
+maintenance_refine = 4096
+
+# One final Skill budget for all selected sample SOPs + merge/refine and their retries.
+# Size this for a NEW experiment; no implicit increase or reset of old grants.
+# Global mode currently accepts at most 128 samples AND 128 selected trajectories,
+# and refuses an oversized merge request instead of truncating SOPs.
+[accumulation.skill_budget]
+max_calls = 24
+max_local_attempts = 96
+max_reserved_output_tokens = 65536

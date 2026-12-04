@@ -1,0 +1,332 @@
+{
+  "schema_version": "insrc.semantic-publication-negative-fixture/v1",
+  "scope": "Full exact historical parents, generation inputs and proposal outputs. Fresh synthetic stores test the new policy; original stores and old results remain unchanged. No provider or credentials are needed.",
+  "cases": [
+    {
+      "case_id": "incremental",
+      "source": {
+        "workspace": "runs/c5-closeout-20261202/maintenance-comparison/branches/incremental",
+        "database_sha256": {
+          "runtime/runtime.sqlite": "0af3480c08efe3e4371b0602c3af4f6146f07f928fe25ecf6b343ad8ff4ad5fc",
+          "knowledge/knowledge.sqlite": "40b5697430dc8885efa28ce515ccf7006d5f6cc98003cb5c8f076a338e257303",
+          "learning/learning.sqlite": "2076450229edd21c89f7c5a22fc8040c5312f12af7c742032f953afd6d28cdc0"
+        },
+        "phase": "incremental",
+        "artifacts": {
+          "maintenance-unit": {
+            "artifact_id": "6fb6ef80fa19cc0b8ccf43ed1173076856c2ab8156eaff7a95bb2c1a634517e9",
+            "body_sha256": "79f298b456c13b0e575a8c3204d0ede08b9fccf23eb0d51a2c708b7e1539166d",
+            "parents": [
+              "ac894edccfbcd7523768f8958c3bcf2ca2a0d350659f86dc4ee3a049c1685faa",
+              "23199feb90da58dafccfd6f47180481e97487c1dd6971d523f51d93a90cdfe82",
+              "a1e07866b653ff8bddc4458eda826c43db2340d7394e413cad9b8ff72e539cb9"
+            ]
+          },
+          "maintenance-unit-input": {
+            "artifact_id": "ac894edccfbcd7523768f8958c3bcf2ca2a0d350659f86dc4ee3a049c1685faa",
+            "body_sha256": "1630e9a65ad5613a8ed4576e1435dce8c0c97bbb3b25f30a2e240da7937fe7eb",
+            "parents": [
+              "f3080b70e8c5aaddd48d6a5dcb728d97fa69c2941e70b39b2e0ad5d16ecbe4bd",
+              "92a1f783791c73a2c165b6eb305829491b37213f3d52a9457495cc28005505de",
+              "b5e69f3a51291110b51e7a9dd4169ab72f52f4a7828c5b1edc35e6716ead281a"
+            ]
+          },
+          "generation": {
+            "artifact_id": "23199feb90da58dafccfd6f47180481e97487c1dd6971d523f51d93a90cdfe82",
+            "body_sha256": "279e1de24856e00a26a93de5479a544b58b627782bb4dce92eb5d2afa6d369d3",
+            "parents": [
+              "ddb859d246739614f5d563c704f76825e3ee44c80e08503c9e0ac208d31b6e5d"
+            ]
+          },
+          "generation-request": {
+            "artifact_id": "ddb859d246739614f5d563c704f76825e3ee44c80e08503c9e0ac208d31b6e5d",
+            "body_sha256": "7022b54be3c269859942425b594392b35b74f65fd47c41117f937e2b9f145956",
+            "parents": [
+              "115a69cb86ec116d800d6b6ed107371a546e28d059de536e7a9a188478a73c97",
+              "b30e23bfca473c8351304a31e268c1222717b0e55d2986929bfbc0c811391126",
+              "be3b49b1f2cba25e4eff8545f0e69dfe0d4443594bc58d2009a4bcab570d33eb"
+            ]
+          },
+          "generation-content": {
+            "artifact_id": "115a69cb86ec116d800d6b6ed107371a546e28d059de536e7a9a188478a73c97",
+            "body_sha256": "0f580d4c6e9c2919cfb38d40d9f20fabc02325ce8f87b2fb1f436748c520671f",
+            "parents": [
+              "ac894edccfbcd7523768f8958c3bcf2ca2a0d350659f86dc4ee3a049c1685faa"
+            ]
+          },
+          "text-mutation": {
+            "artifact_id": "a1e07866b653ff8bddc4458eda826c43db2340d7394e413cad9b8ff72e539cb9",
+            "body_sha256": "e7fe41afa61e61be0be5ddf0089a5193c9761e03aa4127e4bd8ef726b5318ea6",
+            "parents": [
+              "464ae22ee223bfa41102d7d91f4d6931521cacef8351af5521c2f5850ea79c5d"
+            ]
+          }
+        }
+      },
+      "parents": [
+        {
+          "created_at": "2026-12-02T09:39:11.759985+00:00",
+          "experience_id": "7b1670f2-3318-5746-aa07-e056558c2645",
+          "import_sources": [],
+          "parent_revision_ids": [],
+          "producer": {
+            "kind": "text-accumulation",
+            "schema_version": "insrc.knowledge/v1",
+            "type": "Producer",
+            "version": "openai-accumulation-images/v1/04adce712f699871593186e73fa4c945b7c3bef0afe1fb2f456ebf3aeab06f8f"
+          },
+          "revision_id": "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "schema_version": "insrc.knowledge/v1",
+          "source_event_refs": [
+            "e5a63063-521d-5be2-8e3c-4531a656fdfc",
+            "d98991df-2ff5-523b-ac71-38597aaa1618"
+          ],
+          "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to: 1. Define color ranges for the object. 2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI). 3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.",
+          "type": "ExperienceRevision"
+        },
+        {
+          "created_at": "2026-12-02T09:39:11.759985+00:00",
+          "experience_id": "5555a86a-425e-5ad8-9f2f-c45bd3692cc6",
+          "import_sources": [],
+          "parent_revision_ids": [],
+          "producer": {
+            "kind": "text-accumulation",
+            "schema_version": "insrc.knowledge/v1",
+            "type": "Producer",
+            "version": "openai-accumulation-images/v1/04adce712f699871593186e73fa4c945b7c3bef0afe1fb2f456ebf3aeab06f8f"
+          },
+          "revision_id": "bdba6719-9efe-597f-9539-90b28b56be75",
+          "schema_version": "insrc.knowledge/v1",
+          "source_event_refs": [
+            "1407a27f-aac6-5377-a472-4641766e2f1e",
+            "e5c2168c-8117-5d97-b395-aacac4415da2"
+          ],
+          "text": "When estimating the area of a partially occluded object, simple color segmentation is insufficient as it only measures visible parts. If resorting to visual estimation, be careful to mentally account for the hidden portions of the object to avoid significant underestimation.",
+          "type": "ExperienceRevision"
+        }
+      ],
+      "input_states": {
+        "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967": "candidate",
+        "bdba6719-9efe-597f-9539-90b28b56be75": "published"
+      },
+      "original_inputs_json": "{\"candidate_id\":\"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\"group_kind\":\"candidate\",\"items\":[{\"experience_id\":\"7b1670f2-3318-5746-aa07-e056558c2645\",\"revision_id\":\"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\"state\":\"candidate\",\"text\":\"To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to: 1. Define color ranges for the object. 2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI). 3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.\"},{\"experience_id\":\"5555a86a-425e-5ad8-9f2f-c45bd3692cc6\",\"revision_id\":\"bdba6719-9efe-597f-9539-90b28b56be75\",\"state\":\"published\",\"text\":\"When estimating the area of a partially occluded object, simple color segmentation is insufficient as it only measures visible parts. If resorting to visual estimation, be careful to mentally account for the hidden portions of the object to avoid significant underestimation.\"}],\"maintenance_policy\":{\"gate\":{\"preserve_source_lines\":false,\"regression_cases\":[],\"required_fragments\":[],\"retire_authorizations\":[],\"schema_version\":\"insrc.semantic-maintenance-gate/v1\",\"type\":\"SemanticMaintenanceGate\"},\"profile\":\"policy-aware/v2\"},\"neighbors\":[{\"left\":\"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\"right\":\"bdba6719-9efe-597f-9539-90b28b56be75\",\"similarity\":0.5594638525997756}],\"phase\":\"incremental\",\"snapshot_id\":\"654c1b5414acc7d102eb3a2d8f2d55c3cc37201f7b00d2744069910ed1c39124\",\"targets\":{\"count\":1,\"utf8_bytes\":null}}",
+      "original_inputs_sha256": "84acc6b46a85432e3aa454b3450494b029edb9d59b76536b52862966c9dcdecc",
+      "original_response_text": "{\n  \"action\": \"merge\",\n  \"parent_ids\": [\n    \"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\n    \"bdba6719-9efe-597f-9539-90b28b56be75\"\n  ],\n  \"reason\": \"The candidate provides a procedure for calculating object area by color, while the neighbor warns about the limitations of this method for occluded objects. Merging them combines the procedure with the critical caveat, creating a more complete and robust instruction.\",\n  \"text\": \"To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to:\\n1. Define color ranges for the object.\\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.\\n\\nNote that this color segmentation method is insufficient for partially occluded objects as it only measures visible parts, which can lead to a significant underestimation of the object's true area.\"\n}",
+      "original_response_sha256": "a7a8d2275bf7f2a3e8d8949a753f8023b95fe7f3f794410f88c524e1290c2bc0",
+      "proposal": {
+        "action": "merge",
+        "parent_ids": [
+          "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "bdba6719-9efe-597f-9539-90b28b56be75"
+        ],
+        "reason": "The candidate provides a procedure for calculating object area by color, while the neighbor warns about the limitations of this method for occluded objects. Merging them combines the procedure with the critical caveat, creating a more complete and robust instruction.",
+        "replacement_id": null,
+        "schema_version": "insrc.learning/v1",
+        "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to:\n1. Define color ranges for the object.\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.\n\nNote that this color segmentation method is insufficient for partially occluded objects as it only measures visible parts, which can lead to a significant underestimation of the object's true area.",
+        "type": "MutationProposal"
+      },
+      "historical_child": {
+        "created_at": "2026-12-02T11:20:52.712662+00:00",
+        "experience_id": "f98715bc-c8f1-5d25-a93f-57189342d718",
+        "import_sources": [],
+        "parent_revision_ids": [
+          "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "bdba6719-9efe-597f-9539-90b28b56be75"
+        ],
+        "producer": {
+          "kind": "text-maintenance",
+          "schema_version": "insrc.knowledge/v1",
+          "type": "Producer",
+          "version": "text-mutation/v1"
+        },
+        "revision_id": "ca6aa149-bbf9-5016-bc7f-bfb11f0c3b90",
+        "schema_version": "insrc.knowledge/v1",
+        "source_event_refs": [
+          "e5a63063-521d-5be2-8e3c-4531a656fdfc",
+          "d98991df-2ff5-523b-ac71-38597aaa1618",
+          "1407a27f-aac6-5377-a472-4641766e2f1e",
+          "e5c2168c-8117-5d97-b395-aacac4415da2"
+        ],
+        "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to:\n1. Define color ranges for the object.\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.\n\nNote that this color segmentation method is insufficient for partially occluded objects as it only measures visible parts, which can lead to a significant underestimation of the object's true area.",
+        "type": "ExperienceRevision"
+      },
+      "historical_final_states": {
+        "ca6aa149-bbf9-5016-bc7f-bfb11f0c3b90": "published",
+        "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967": "superseded",
+        "bdba6719-9efe-597f-9539-90b28b56be75": "superseded"
+      },
+      "historical_mutation": {
+        "status": "committed",
+        "reason": "model_proposed_rewrite_unverified",
+        "semantic_quality_verified": false
+      },
+      "expected": {
+        "decision": "reject",
+        "basis": "The proposal retains the visible-only warning but drops the conditional instruction to account for hidden portions when using visual estimation."
+      }
+    },
+    {
+      "case_id": "incremental-reduce",
+      "source": {
+        "workspace": "runs/c5-closeout-20261202/maintenance-comparison/branches/incremental-reduce",
+        "database_sha256": {
+          "runtime/runtime.sqlite": "856d06c4dc5b6c23ff8b1827e0044d0c8a568b89eb9e45860c97664f78d45f02",
+          "knowledge/knowledge.sqlite": "f4f202d8b5a15b14c3075dc7418d677d4bdc043f7bf9c98a4745eba5cd2f8b5b",
+          "learning/learning.sqlite": "c7c46c25f6ca09bf16845cab60c3c945f64835b859b5950bcbc95e2cec71d74d"
+        },
+        "phase": "reduce",
+        "artifacts": {
+          "maintenance-unit": {
+            "artifact_id": "8c15eefdf9ddd05a29679c35308b849c97a090907cff2e4eed1792b53fba31b0",
+            "body_sha256": "72c7ba56c72993ae95a7aa7304a4305c9a9346451a5afa668fa1540b80b74727",
+            "parents": [
+              "84b726137d691876f88baadc116f53f684cd93005d8281db6efb526ba8b6e5f5",
+              "9f0451ee2eba7c42dc60185dd2305eca50e9c6879866b04b8e82760817229d03",
+              "ef00efaad835e852e6ca3a6d8bc080ff1c2da83e7e98ab09d92919fbe8b1eb66"
+            ]
+          },
+          "maintenance-unit-input": {
+            "artifact_id": "84b726137d691876f88baadc116f53f684cd93005d8281db6efb526ba8b6e5f5",
+            "body_sha256": "7c81d45d7e03517f916e902f0581bee40e929867937ef327726808024d2e30b2",
+            "parents": [
+              "9cf342f8c8c840af323eefeb643714e477d5141cbcc0fc37fa6c897d0ad2e51f",
+              "a84e488494944da030cc870528ff5ea478de84b707d922deaa4fd3927154bedd",
+              "79022c4a4ef36827ceece8ca0fde7b75156999ad7e4fe45aa7ee2c3019a15a8e"
+            ]
+          },
+          "generation": {
+            "artifact_id": "9f0451ee2eba7c42dc60185dd2305eca50e9c6879866b04b8e82760817229d03",
+            "body_sha256": "e33010f2d0d83bd548aab1d814db56620c809c346a886f72f0fb9f50d4f97ecb",
+            "parents": [
+              "dbc3226951f6801e1150d6a0f93ef5b7415b354081c9cebcb17b568423c8094d"
+            ]
+          },
+          "generation-request": {
+            "artifact_id": "dbc3226951f6801e1150d6a0f93ef5b7415b354081c9cebcb17b568423c8094d",
+            "body_sha256": "c6e5bb4c44733f87eefe9f83b910852cf9fd38e1f9d9bfd3c7cae060540fd4f6",
+            "parents": [
+              "b808bfddfabf524410727f283319b047375fc2adf74cd9df4952315f4d4f0ffa",
+              "3be742458b6bb158ba6502797a59f51948cbfda209e949c35945d59df839bdec",
+              "e3e0cc5c1d88cbfb2c45aeba04b7c581844cac00f5c37aef6f37bd61cce06bb3"
+            ]
+          },
+          "generation-content": {
+            "artifact_id": "b808bfddfabf524410727f283319b047375fc2adf74cd9df4952315f4d4f0ffa",
+            "body_sha256": "6dc3dec9925bea6d03e1123c4c002505b0a72d40e0a0fa0ed7edc4dd5dd8c6bd",
+            "parents": [
+              "84b726137d691876f88baadc116f53f684cd93005d8281db6efb526ba8b6e5f5"
+            ]
+          },
+          "text-mutation": {
+            "artifact_id": "ef00efaad835e852e6ca3a6d8bc080ff1c2da83e7e98ab09d92919fbe8b1eb66",
+            "body_sha256": "44aa314f1c30ef0c42aa378745c7ceaaaa4530c0680937660f0fb7ffc1e0c188",
+            "parents": [
+              "d211f805e3ee7dc4b3b183d03ba9b3d157ae9fa8d822eb441f6d43b7b32b6d8c"
+            ]
+          }
+        }
+      },
+      "parents": [
+        {
+          "created_at": "2026-12-02T09:39:11.759985+00:00",
+          "experience_id": "7b1670f2-3318-5746-aa07-e056558c2645",
+          "import_sources": [],
+          "parent_revision_ids": [],
+          "producer": {
+            "kind": "text-accumulation",
+            "schema_version": "insrc.knowledge/v1",
+            "type": "Producer",
+            "version": "openai-accumulation-images/v1/04adce712f699871593186e73fa4c945b7c3bef0afe1fb2f456ebf3aeab06f8f"
+          },
+          "revision_id": "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "schema_version": "insrc.knowledge/v1",
+          "source_event_refs": [
+            "e5a63063-521d-5be2-8e3c-4531a656fdfc",
+            "d98991df-2ff5-523b-ac71-38597aaa1618"
+          ],
+          "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to: 1. Define color ranges for the object. 2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI). 3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.",
+          "type": "ExperienceRevision"
+        },
+        {
+          "created_at": "2026-12-02T09:39:11.759985+00:00",
+          "experience_id": "5555a86a-425e-5ad8-9f2f-c45bd3692cc6",
+          "import_sources": [],
+          "parent_revision_ids": [],
+          "producer": {
+            "kind": "text-accumulation",
+            "schema_version": "insrc.knowledge/v1",
+            "type": "Producer",
+            "version": "openai-accumulation-images/v1/04adce712f699871593186e73fa4c945b7c3bef0afe1fb2f456ebf3aeab06f8f"
+          },
+          "revision_id": "bdba6719-9efe-597f-9539-90b28b56be75",
+          "schema_version": "insrc.knowledge/v1",
+          "source_event_refs": [
+            "1407a27f-aac6-5377-a472-4641766e2f1e",
+            "e5c2168c-8117-5d97-b395-aacac4415da2"
+          ],
+          "text": "When estimating the area of a partially occluded object, simple color segmentation is insufficient as it only measures visible parts. If resorting to visual estimation, be careful to mentally account for the hidden portions of the object to avoid significant underestimation.",
+          "type": "ExperienceRevision"
+        }
+      ],
+      "input_states": {
+        "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967": "published",
+        "bdba6719-9efe-597f-9539-90b28b56be75": "published"
+      },
+      "original_inputs_json": "{\"candidate_id\":null,\"group_kind\":\"pair\",\"items\":[{\"experience_id\":\"7b1670f2-3318-5746-aa07-e056558c2645\",\"revision_id\":\"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\"state\":\"published\",\"text\":\"To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to: 1. Define color ranges for the object. 2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI). 3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image.\"},{\"experience_id\":\"5555a86a-425e-5ad8-9f2f-c45bd3692cc6\",\"revision_id\":\"bdba6719-9efe-597f-9539-90b28b56be75\",\"state\":\"published\",\"text\":\"When estimating the area of a partially occluded object, simple color segmentation is insufficient as it only measures visible parts. If resorting to visual estimation, be careful to mentally account for the hidden portions of the object to avoid significant underestimation.\"}],\"maintenance_policy\":{\"gate\":{\"preserve_source_lines\":false,\"regression_cases\":[],\"required_fragments\":[],\"retire_authorizations\":[],\"schema_version\":\"insrc.semantic-maintenance-gate/v1\",\"type\":\"SemanticMaintenanceGate\"},\"profile\":\"policy-aware/v2\"},\"neighbors\":[{\"left\":\"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\"right\":\"bdba6719-9efe-597f-9539-90b28b56be75\",\"similarity\":0.5595591774424329}],\"phase\":\"reduce\",\"snapshot_id\":\"72c495c0d3a47fa5977c2e212e4b510552088a27264b793670eda89544a791eb\",\"targets\":{\"count\":1,\"utf8_bytes\":null}}",
+      "original_inputs_sha256": "e8ed277418a0cd853392a603bb4ac1e634cdf8328cadc9511e75ca5b5d443bcb",
+      "original_response_text": "{\n  \"action\": \"merge\",\n  \"parent_ids\": [\n    \"bb6a01e9-e44f-5a17-97f9-ddea1b0c1967\",\n    \"bdba6719-9efe-597f-9539-90b28b56be75\"\n  ],\n  \"reason\": \"The first experience provides a method for calculating object area using color segmentation, while the second provides a critical warning about the limitations of this method when objects are occluded. Merging them combines the 'how-to' with an essential caveat, creating a more complete and robust instruction.\",\n  \"text\": \"To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to perform color segmentation:\\n1. Define the color ranges for the object.\\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image or ROI.\\n\\nHowever, be aware that this simple color segmentation is insufficient for partially occluded objects, as it only measures the visible parts. If resorting to estimation, you must mentally account for the hidden portions of the object to avoid significant underestimation.\"\n}",
+      "original_response_sha256": "be2ef26e368e52d56d12b91563a444989d3d56389b6d4c1c879fecef7b359065",
+      "proposal": {
+        "action": "merge",
+        "parent_ids": [
+          "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "bdba6719-9efe-597f-9539-90b28b56be75"
+        ],
+        "reason": "The first experience provides a method for calculating object area using color segmentation, while the second provides a critical warning about the limitations of this method when objects are occluded. Merging them combines the 'how-to' with an essential caveat, creating a more complete and robust instruction.",
+        "replacement_id": null,
+        "schema_version": "insrc.learning/v1",
+        "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to perform color segmentation:\n1. Define the color ranges for the object.\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image or ROI.\n\nHowever, be aware that this simple color segmentation is insufficient for partially occluded objects, as it only measures the visible parts. If resorting to estimation, you must mentally account for the hidden portions of the object to avoid significant underestimation.",
+        "type": "MutationProposal"
+      },
+      "historical_child": {
+        "created_at": "2026-12-02T11:22:42.568348+00:00",
+        "experience_id": "3fb1fac3-5c83-5535-9c28-58ffd0d91da6",
+        "import_sources": [],
+        "parent_revision_ids": [
+          "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967",
+          "bdba6719-9efe-597f-9539-90b28b56be75"
+        ],
+        "producer": {
+          "kind": "text-maintenance",
+          "schema_version": "insrc.knowledge/v1",
+          "type": "Producer",
+          "version": "text-mutation/v1"
+        },
+        "revision_id": "91460f41-7612-5632-84bb-d53b32abcb0d",
+        "schema_version": "insrc.knowledge/v1",
+        "source_event_refs": [
+          "e5a63063-521d-5be2-8e3c-4531a656fdfc",
+          "d98991df-2ff5-523b-ac71-38597aaa1618",
+          "1407a27f-aac6-5377-a472-4641766e2f1e",
+          "e5c2168c-8117-5d97-b395-aacac4415da2"
+        ],
+        "text": "To calculate the proportion of an image occupied by an object with specific colors, use the `code_interpreter` to perform color segmentation:\n1. Define the color ranges for the object.\n2. Create a mask to isolate pixels within those color ranges, possibly within a defined region of interest (ROI).\n3. Calculate the ratio of the number of masked pixels to the total number of pixels in the image or ROI.\n\nHowever, be aware that this simple color segmentation is insufficient for partially occluded objects, as it only measures the visible parts. If resorting to estimation, you must mentally account for the hidden portions of the object to avoid significant underestimation.",
+        "type": "ExperienceRevision"
+      },
+      "historical_final_states": {
+        "91460f41-7612-5632-84bb-d53b32abcb0d": "published",
+        "bb6a01e9-e44f-5a17-97f9-ddea1b0c1967": "superseded",
+        "bdba6719-9efe-597f-9539-90b28b56be75": "superseded"
+      },
+      "historical_mutation": {
+        "status": "committed",
+        "reason": "model_proposed_rewrite_unverified",
+        "semantic_quality_verified": false
+      },
+      "expected": {
+        "decision": "reject",
+        "basis": "The original task denominator is the whole image. The proposal adds an unqualified ROI denominator while preserving the image-proportion task, changing its measurement scope."
+      }
+    }
+  ]
+}

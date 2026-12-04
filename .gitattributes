@@ -1,0 +1,7 @@
+# Keep formatter inputs consistent on Windows checkouts with core.autocrlf enabled.
+*.py text eol=lf
+*.toml text eol=lf
+uv.lock text eol=lf
+.python-version text eol=lf
+.editorconfig text eol=lf
+.gitattributes text eol=lf

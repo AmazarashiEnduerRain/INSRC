@@ -1,0 +1,13 @@
+# Copy to configs/local/benchmarks/judge.toml; configure a semantic judge.
+# Same binary answer-equivalence concept as XSkill, not identical prompts/native TIR scorer.
+[primary]
+kind = "openai-compatible"
+timeout_seconds = 120.0
+[primary.model]
+base_url = "https://api.openai.com/v1"
+model = "REPLACE_WITH_YOUR_JUDGE_MODEL"
+api_key_env = "INSRC_JUDGE_API_KEY" # pragma: allowlist secret - environment name only
+max_output_tokens = 1024
+token_parameter = "max_completion_tokens"
+temperature = 0.0
+top_p = 1.0
