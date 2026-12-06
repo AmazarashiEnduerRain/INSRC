@@ -830,7 +830,7 @@ class TextExecutor:
             if used is not None:
                 return self.store.artifact(artifact_body(used)["result_id"])
             body = artifact_body(request)
-            if self.retry_policy is not None:
+            if self.retry_policy is not None or body.get("cache_key") is not None:
                 # A new logical ID/scope is not permission to replay another task's
                 # unknown send. Consider its latest physical child, so an explicitly
                 # recovered successful task remains available for ordinary reuse.
@@ -869,13 +869,9 @@ class TextExecutor:
                 result = self._completed(attempt.operation_id)
                 if result is None:
                     raise GenerationRejected("generation_in_progress_or_interrupted")
-                if (
-                    body.get("cache_key") is not None
-                    and previous.get("operation") == body["operation"]
-                    and previous.get("cache_key") == body["cache_key"]
-                    and artifact_body(result)["status"] == "unknown"
-                ):
-                    raise GenerationRejected("generation_in_progress_or_interrupted")
+                # Unknown results are guarded per logical task above. A historical
+                # unknown must not veto its explicitly authorized retry or a later
+                # successful recovery of that task.
                 invalid = any(
                     item.parents == (result.artifact_id,)
                     for item in self.store.artifacts("generation-validation-failure")

@@ -65,6 +65,7 @@ from insrc.learning.semantic_gate import SOURCE_BLOCK_HEADER, source_block
 from insrc.learning.store import LearningStore
 
 VERSION = "text-maintenance-job/v1"
+INCREMENTAL_PROFILE = "published-parent-frontier/v1"
 _ACTIVE_LIBRARIES: set[UUID] = set()
 _LOCK = threading.RLock()
 
@@ -552,6 +553,9 @@ class _Job:
         self.manifest, self.policy, self.gate, self.trigger = manifest, policy, gate, trigger
         self.prompt_binding = _body(learning.artifact(manifest.parents[0])).get(
             "maintenance_prompt_policy"
+        )
+        self.incremental_profile = _body(learning.artifact(manifest.parents[0])).get(
+            "incremental_profile"
         )
         self.created_at, self.requested_candidates = created_at, candidate_ids
         self.initial = _load_snapshot(learning, _body(manifest)["initial_snapshot_artifact_id"])
@@ -1331,13 +1335,55 @@ class _Job:
             if str(candidate) in self.final_candidates:
                 continue
             candidate_rev = self.knowledge.revision(candidate)
-            if candidate_rev.parent_revision_ids:
+            # Before the execution profile existed, both neighborhood and lineage
+            # scheduling used the same job version. A persisted unit is authoritative:
+            # changing its route would strand an already paid generation reservation.
+            prior_units = [
+                item
+                for item in self.learning.artifacts("maintenance-unit-input")
+                if item.parents[:1] == (self.manifest.artifact_id,)
+                and _body(item)["phase"] == "incremental"
+                and _body(item)["round"] == number
+                and _body(item)["inputs"]["candidate_id"] == str(candidate)
+                and _body(item)["reused_unit_id"] is None
+            ]
+            prior_inputs = _body(prior_units[0])["inputs"] if prior_units else None
+            prior_kind = prior_inputs["group_kind"] if prior_inputs else None
+            prior_lineage_selection = any(
+                item.parents[:1] == (self.manifest.artifact_id,)
+                and _body(item)["phase"] == "incremental"
+                and _body(item)["round"] == number
+                and _body(item).get("candidate_id") == str(candidate)
+                and _body(item)["method"] == "modify_parent_lineage_review"
+                for item in self.learning.artifacts("maintenance-selection")
+            )
+            lineage = (
+                prior_kind in {"modify_parent", "modify_parent_stale"}
+                if prior_kind is not None
+                else self.incremental_profile == INCREMENTAL_PROFILE
+                or isinstance(self.policy, MaintenancePolicyV4)
+                or prior_lineage_selection
+            )
+            if candidate_rev.parent_revision_ids and lineage:
                 # Modify candidates target their own parent lineage directly (like XSkill
                 # batch_merge) rather than pairing against unrelated library neighbors.
-                ancestors = _candidate_non_candidate_ancestors(
-                    self.knowledge, candidate, set(self.candidate_ids)
-                )
                 published_ids = {x.revision_id for x in self.snapshot.entries}
+                if prior_inputs and prior_kind == "modify_parent":
+                    # Replay the original reviewed group, including its exact order.
+                    prior_ids = (
+                        [item["revision_id"] for item in prior_inputs["items"]]
+                        if "items" in prior_inputs
+                        else prior_inputs["revision_ids"]
+                    )
+                    ancestors = tuple(UUID(rid) for rid in prior_ids if rid != str(candidate))
+                else:
+                    ancestors = _candidate_non_candidate_ancestors(
+                        self.knowledge,
+                        candidate,
+                        set(self.candidate_ids)
+                        if prior_kind == "modify_parent_stale"
+                        else set(self.candidate_ids) - published_ids,
+                    )
                 snapshot_artifact = _save_snapshot(
                     self.learning, self.snapshot, self.manifest.artifact_id
                 )
@@ -1537,7 +1583,7 @@ class _Job:
                 if self.knowledge.revision(cand_id).parent_revision_ids:
                     consumed_ids.extend(
                         _candidate_non_candidate_ancestors(
-                            self.knowledge, cand_id, set(self.candidate_ids)
+                            self.knowledge, cand_id, set(self.candidate_ids) - published
                         )
                     )
             consumed = [
@@ -1936,10 +1982,30 @@ async def maintain(
         binding_method = getattr(gateway, "maintenance_binding", None)
         actual = binding_method() if callable(binding_method) else None
         require(actual == prompt_binding, "Maintenance gateway policy binding mismatch")
+    previous_input = learning.binding(uuid5(operation_id, "maintenance/input"))
+    if previous_input is None:
+        # put(request) may commit immediately before its binding is interrupted.
+        unbound_inputs = [
+            item
+            for item in learning.artifacts("maintenance-input")
+            if _body(item).get("job_id") == str(operation_id)
+        ]
+        require(len(unbound_inputs) <= 1, "Ambiguous maintenance input")
+        previous_input = unbound_inputs[0] if unbound_inputs else None
+    incremental_profile = (
+        _body(previous_input).get("incremental_profile")
+        if previous_input is not None
+        else INCREMENTAL_PROFILE
+    )
+    require(
+        incremental_profile in {None, INCREMENTAL_PROFILE},
+        "Unknown maintenance incremental execution profile",
+    )
     request = make_artifact(
         "maintenance-input",
         {
             "version": VERSION,
+            **({"incremental_profile": incremental_profile} if incremental_profile else {}),
             "job_id": str(operation_id),
             "knowledge_store_id": str(knowledge.store_id),
             "candidate_ids": [str(x) for x in candidate_ids],
@@ -1965,6 +2031,8 @@ async def maintain(
             **({"maintenance_prompt_policy": prompt_binding} if prompt_binding else {}),
         },
     )
+    if previous_input is not None and previous_input != request:
+        raise StoreError("binding_conflict")
     with _LOCK:
         if knowledge.store_id in _ACTIVE_LIBRARIES:
             raise StoreError("maintenance_busy")

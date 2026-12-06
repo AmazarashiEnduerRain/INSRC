@@ -3,6 +3,31 @@
 import ctypes
 import sys
 from ctypes import wintypes
+from pathlib import Path
+from typing import TypedDict
+
+_LINUX_STATUS_PATH = Path("/proc/self/status")
+
+
+class ProcessMemoryBytes(TypedDict):
+    current_rss_bytes: int | None
+    peak_rss_bytes: int
+
+
+def _linux_current_rss_bytes() -> int | None:
+    try:
+        with _LINUX_STATUS_PATH.open(encoding="ascii") as source:
+            status = source.read(65536)
+        for line in status.splitlines():
+            fields = line.split()
+            if fields and fields[0] == "VmRSS:":
+                if len(fields) != 3 or fields[2] != "kB":
+                    return None
+                kib = int(fields[1])
+                return kib * 1024 if kib >= 0 else None
+    except (OSError, UnicodeError, ValueError):
+        pass
+    return None
 
 
 class _ProcessMemoryCounters(ctypes.Structure):
@@ -20,8 +45,12 @@ class _ProcessMemoryCounters(ctypes.Structure):
     ]
 
 
-def process_memory_bytes() -> dict[str, int]:
-    """Return current and peak resident set size (working set) bytes for this process."""
+def process_memory_bytes() -> ProcessMemoryBytes:
+    """Return current and peak RSS bytes; current is None if unsupported or unavailable.
+
+    Windows supplies both working-set counters. Linux current RSS comes from procfs;
+    other POSIX platforms expose only the high-water mark through this helper.
+    """
     if sys.platform == "win32":
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         psapi = ctypes.WinDLL("psapi", use_last_error=True)
@@ -42,12 +71,13 @@ def process_memory_bytes() -> dict[str, int]:
     else:
         import resource
 
+        current = _linux_current_rss_bytes() if sys.platform.startswith("linux") else None
         usage = resource.getrusage(resource.RUSAGE_SELF)
         peak = int(usage.ru_maxrss)
         if sys.platform != "darwin":
             peak *= 1024
         return {
-            "current_rss_bytes": peak,
+            "current_rss_bytes": current,
             "peak_rss_bytes": peak,
         }
 

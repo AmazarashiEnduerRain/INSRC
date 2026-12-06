@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import httpx
 import pytest
 
 from insrc import __version__
@@ -28,6 +29,7 @@ from insrc.learning.maintenance import MaintenancePolicyV4
 from insrc.learning.maintenance_prompts import MAINTENANCE_PROFILE_V4
 from insrc.learning.reading import ReadingPolicyV4
 from insrc.workflow.config import load_workflow_config
+from insrc.workflow.fixtures import FixtureActor
 
 
 def test_baseline_v2_contract_frozen_with_12_prompts_and_rejects_tamper(
@@ -85,6 +87,10 @@ def test_run_baseline_v2_end_to_end_rss_caption_probe_and_zero_call_replay(tmp_p
     assert first["semantic_quality_verified"] is False
     assert first["usage"]["usage_version"] == "experiment-observed-usage/v3"
     assert first["usage"]["external_network_calls"] == 0
+    metrics = first["experiment"]["metrics"]
+    assert metrics["requested"] == metrics["completed"] == metrics["scored"] == 2
+    assert metrics["correct"] == 2 and metrics["incorrect"] == 0
+    assert metrics["missing"] == metrics["judge_unknown"] == metrics["unanswered"] == 0
 
     probe = first["caption_cache_probe"]
     assert probe["profile"] == CAPTION_CACHE_PROFILE
@@ -98,7 +104,8 @@ def test_run_baseline_v2_end_to_end_rss_caption_probe_and_zero_call_replay(tmp_p
     meas = first["measurements_this_process"]
     assert meas["memory_scope"] == "process-peak-working-set-rss"
     assert meas["process_peak_rss_bytes"] > 0
-    assert meas["process_working_set_bytes"] > 0
+    current_rss = meas["process_working_set_bytes"]
+    assert current_rss is None or current_rss > 0
     assert meas["python_peak_traced_bytes"] > 0
     assert meas["storage_bytes"]["total_bytes"] > 0
     assert all(
@@ -121,6 +128,90 @@ def test_run_baseline_v2_end_to_end_rss_caption_probe_and_zero_call_replay(tmp_p
     assert second["caption_cache_probe"]["http_attempts"] == 2
     assert second["caption_cache_probe"]["cache_hits"] == 3
     assert second["external_calls"] == 0
+
+
+def test_baseline_v2_cli_rejects_wrong_fixed_answer_and_its_replay(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    from insrc.cli import main
+
+    original = FixtureActor.reply
+    actor_calls = 0
+
+    def wrong_answer(self: FixtureActor, request: httpx.Request) -> httpx.Response:
+        nonlocal actor_calls
+        actor_calls += 1
+        response = original(self, request)
+        document = response.json()
+        message = document["choices"][0]["message"]
+        if message.get("content") == "<answer>42</answer>":
+            message["content"] = "<answer>41</answer>"
+        return httpx.Response(200, json=document)
+
+    monkeypatch.setattr(FixtureActor, "reply", wrong_answer)
+    root = tmp_path / "wrong-answer"
+    argv = ["baseline", "--version", "v2", "--store", str(root)]
+    assert main(argv) == 2
+    assert "error" in json.loads(capsys.readouterr().out)
+    assert actor_calls > 0
+    calls_after_failure = actor_calls
+    # The failed evaluation stays immutable; resume must not turn it into a pass.
+    assert main(argv) == 2
+    assert "error" in json.loads(capsys.readouterr().out)
+    assert actor_calls == calls_after_failure
+    with pytest.raises(ContractError, match="arithmetic or coverage regression"):
+        asyncio.run(run_baseline_v2(root))
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        {"requested": 3, "requested_samples": 3, "missing": 1},
+        {"correct": 1, "scored": 1, "judge_unknown": 1},
+        {"completed": 1, "unanswered": 1},
+        {"completed_unjudged": 1},
+        {"requested_samples": 1},
+        {"run_status": {"completed": 2, "failed": 1}},
+    ],
+    ids=["partial-perfect-score", "unknown", "unanswered", "unjudged", "sample-loss", "failed"],
+)
+def test_baseline_v2_rejects_incomplete_fixed_evaluation(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, changed: dict[str, Any]
+) -> None:
+    metrics = {
+        "requested_samples": 2,
+        "requested": 2,
+        "completed": 2,
+        "scored": 2,
+        "correct": 2,
+        "incorrect": 0,
+        "missing": 0,
+        "unanswered": 0,
+        "judge_unknown": 0,
+        "missing_reference": 0,
+        "completed_unjudged": 0,
+        "run_status": {
+            "completed": 2,
+            "failed": 0,
+            "missing": 0,
+            "pending": 0,
+            "recovery_blocked": 0,
+            "running": 0,
+        },
+        **changed,
+    }
+
+    async def incomplete_experiment(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        if kwargs.get("dry_run"):
+            return {"status": "validated"}
+        if kwargs["phase"] == "train":
+            return {"status": "ready"}
+        assert kwargs["phase"] == "evaluate-scored", "Must stop before reporting success"
+        return {"status": "completed", "metrics": metrics}
+
+    monkeypatch.setattr(baseline_v2_module, "run_experiment", incomplete_experiment)
+    with pytest.raises(ContractError, match="arithmetic or coverage regression"):
+        asyncio.run(run_baseline_v2(tmp_path / "incomplete"))
 
 
 def test_baseline_cli_versions_v1_default_v1_explicit_v2_and_package_version(

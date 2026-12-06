@@ -46,6 +46,7 @@ only-include = [
     "src", "tests", "scripts", "configs", "deploy", "pyproject.toml", "uv.lock",
     ".python-version", ".gitignore", ".editorconfig", ".gitattributes", "README.md", "README.zh-CN.md", "LICENSE", "NOTICE",
     "docs/experiments/TIR_BENCH_ALIGNMENT.md",
+    "docs/releases/2026-12-06-recovery-fixes.md",
 ]
 
 [tool.ruff]

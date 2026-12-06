@@ -44,9 +44,13 @@ def _sha256_file(path: Path) -> str:
 def test_process_memory_bytes_returns_positive_rss() -> None:
     metrics = process_memory_bytes()
     assert set(metrics) == {"current_rss_bytes", "peak_rss_bytes"}
-    assert metrics["current_rss_bytes"] > 0
-    assert metrics["peak_rss_bytes"] >= metrics["current_rss_bytes"]
-    assert process_peak_rss_bytes() >= metrics["current_rss_bytes"]
+    current = metrics["current_rss_bytes"]
+    assert metrics["peak_rss_bytes"] > 0
+    assert process_peak_rss_bytes() > 0
+    if current is not None:
+        assert current > 0
+        assert metrics["peak_rss_bytes"] >= current
+        assert process_peak_rss_bytes() >= current
 
 
 def test_measure_real_store_preserves_source_and_quantifies_caption_duplication(

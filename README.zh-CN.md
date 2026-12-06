@@ -29,7 +29,7 @@
 
 | 阶段与模块 | 当前状态 | 说明 |
 | --- | --- | --- |
-| **Phase 2：纯自然语言多模态闭环基座**（2.1–2.13 与 C1–C6） | **✅ 已实现并随本仓库发布** | 涵盖推理动作提议/提交/观察事件链、SQLite + Artifact 耐久存储与恢复、Docker 非 root Python 沙箱、OpenAI 兼容多模态适配、有界并发评估与独立 Judge、不可变 `ExperienceRevision` / `SkillRevision` / `KnowledgeSnapshot`、三路知识维护、可审计 Caption 缓存（`content-context/v1`）、`usage/v3` 用量审计及离线可复现 `baseline v1/v2`。共 **114** 个源码模块（34,854 行）、**2,210** 项离线测试通过。 |
+| **Phase 2：纯自然语言多模态闭环基座**（2.1–2.13 与 C1–C6） | **✅ 已实现并随本仓库发布** | 涵盖推理动作提议/提交/观察事件链、SQLite + Artifact 耐久存储与恢复、Docker 非 root Python 沙箱、OpenAI 兼容多模态适配、有界并发评估与独立 Judge、不可变 `ExperienceRevision` / `SkillRevision` / `KnowledgeSnapshot`、三路知识维护、可审计 Caption 缓存（`content-context/v1`）、`usage/v3` 用量审计及离线可复现 `baseline v1/v2`。共 **114** 个源码模块；同版产品源码在 2026-12-05 修复验收中通过 **2,266** 项离线测试。见[恢复修复与验证边界](docs/releases/2026-12-06-recovery-fixes.md)。 |
 | **Phase 3：人机交互纠正层**（动作间 `Correction Point` 与前端界面） | **📐 架构与事件前置已就绪，UI 暂未发布** | 已完成动作提议与执行解耦（`ActionProposal → ActionCommitted`）、只追加不可变事件链及交互状态机设计，待后续接入 `HumanControllableController` 与本地 Web 前端。 |
 | **Phase 4–6：神经符号侧车与 C-lite 验证层**（Metagol 风格二阶模板 + 局部自然语言谓词 + 延迟验证） | **📐 已完成形式化与架构设计，代码暂未发布** | **暂未发布说明**：按照本项目的可证伪评测准则，符号层的局部谓词派生、C-lite 延迟语义验证及配对消融需要在真实前沿多模态大模型（MLLM）上开展多轮受控对比实验。由于前期基座闭环验收与 TIR-Bench 1,600 次 rollout 对齐实验已消耗较多商用 API 费用，当前暂不具备支撑符号层完整实证评测的 API 预算余额，因此本版本暂不发布未经过充分真实模型消融验证的符号层代码，仅在本仓库公开其完整技术方案与 Phase 2 前置工程契约。 |
 
@@ -154,12 +154,12 @@ uv sync --locked
 
 ### 1. 工程质量、打包与资源基准（离线可复算）
 
-- **全量质量门禁（`scripts/check.py`）**：`uv.lock`（30 包）、Ruff format/check（258 源码/脚本/测试文件）、`mypy --strict`（258 文件零错误）、`pytest`（**2,210 passed, 1 skipped**，唯一跳过项为 Windows 非必需 symlink 权限测试）、离线 `detect-secrets` 与路径卫生检查全部通过。
-- **独立打包终验**：离线构建的非 editable `wheel` 与删除源码目录后的 `sdist` 安装环境均完成 `insrc baseline`（v1 & v2）首跑与零调用重放及 10 组核心集成回归（**101 passed**）。
-- **进程峰值内存与磁盘边界**：
+- **2026-12-05 全量质量门禁（`scripts/check.py`）**：同版产品源码的工程验收通过 `uv.lock` 检查、Ruff format（263 文件）与 lint、`mypy --strict`（262 文件零错误）、`pytest`（**2,266 passed, 1 skipped**，唯一跳过项为 Windows 非必需 symlink 权限测试）、离线 `detect-secrets` 与路径卫生检查。该结果属于源码修复验收，与当前整理后发布树的验证分开记录，见[发布说明](docs/releases/2026-12-06-recovery-fixes.md)。
+- **2026-12-05 独立安装终验**：同版产品源码的非 editable `wheel` 与重建 `sdist` 安装环境各通过 **176 项测试**；测试在没有 `src` 的复制目录执行，覆盖 baseline v1/v2、CLI、恢复、历史 fixture 与规模脚本。这些离线基线不验证 API 凭据或真实 Docker 服务。
+- **历史 C6 内存与磁盘测量**（本次修复验收未重复该组测量）：
   - `insrc baseline --version v2` 全流程首跑耗时 `45.705 s`（同库重放 `23.429 s`、0 新调用），Process Peak RSS **`79,650,816 B`（约 76.0 MiB）**，全库磁盘 `3,578,416 B`；
-  - 合成规模 `10 → 50 → 100` 活跃经验条目完整 `maintain(batch_end)` 耗时 `0.57 → 2.51 → 4.63 s`；真实实验库副本 Peak RSS `93.5–114.5 MiB`（`LearningStore` journal 仅占 `512 MiB` 上限的 `2%`）。
-- **Caption 缓存收益定量核查（`content-context/v1`）**：对真实实验库日志的只读审计表明，跨工具步与跨轨迹的重复 `caption` 调用占全量 `caption` 调用的 **`51.95%`（40/77）–`69.14%`（56/81）**、占 `caption` tokens 的 **`66.66%`–`68.18%`**；启用可审计 `content-context/v1` 缓存及 `generation-cache-use` 双向溯源后，离线探针将 5 次图像引用降为 2 次 HTTP / 3 次缓存命中，同时保持对未决/未知记录的防重发阻断。
+  - 合成规模 `10 → 50 → 100` 活跃经验条目完整 `maintain(batch_end)` 耗时 `0.57 → 2.51 → 4.63 s`；真实实验库副本 Peak RSS `93.5–114.5 MiB`（`LearningStore` journal 占 `512 MiB` 上限的 `2%`）。这些测量未验证推荐软目标 `target_count = 32` 的收敛性。
+- **Caption 缓存收益定量核查（`content-context/v1`）**：对真实实验库日志的只读审计表明，跨工具步与跨轨迹的重复 `caption` 调用占全量 `caption` 调用的 **`51.95%`（40/77）–`69.14%`（56/81）**、占 `caption` tokens 的 **`66.66%`–`68.18%`**；启用可审计 `content-context/v1` 缓存及 `generation-cache-use` 双向溯源后，离线探针将 5 次图像引用降为 2 次 HTTP / 3 次缓存命中。本次恢复修复允许原逻辑任务在显式授权后重试；其他任务仍不能重发未决或未知结果的工作。
 
 ### 2. TIR-Bench × XSkill 对齐实验与修复闭环
 
@@ -171,7 +171,7 @@ uv sync --locked
 | **INSRC 条件 B（纯自然语言知识闭环）** | **22.00** | **42.50** | 18.12 | 83 条已发布 Experience + 全局 Skill 注入（176 / 800 rollouts 判对） |
 | **知识闭环净增益 `Δ(B − A)`** | **+3.62** | **+5.50** | **+3.12** | 同测试集配对；同时使 `tool_not_allowed` 失败率由 23.5% 降至 15.2%（−35%） |
 
-实验后的逐事件日志审计精确定位了导致首次得分偏低的工程瓶颈（如 `TIR_PROMPT` 负向工具名暗示、缺少调用级重试、H4 JSON 代码围栏解析阻塞与无原图分解、H3 逐行保真门禁阻塞合理归并、跨批 `modify` 同 ID 死锁等），并已在 Phase 2 收尾（C1–C6）全部完成代码修复与小批真实模型闭环验证（C5 v4 重验通过跨批 `modify_parent` 演进、跨域劫持 `reject`、`min_similarity = 0.35` 低相似拦截与 `rewrite-contract/v2` 防泄题改写）。受 API 预算限制，修复后的全量 200 题复跑与符号层消融留待后续经费补充后开展。
+实验后的逐事件日志审计定位了提示词、重试、H4 解析与图像输入、H3 维护中的工程缺陷，C1–C6 已实施相应改动。历史 C5 v4 真实小批重验覆盖了跨批 `modify_parent`、跨域拒绝、低相似度过滤与改写等特定知识闭环场景；该轮记录的**模型工具尝试为 0**，工具服务仅有独立连通探测。`0.35` 阈值与提示词约束均不保证领域相关或完全防泄题。[2026-12-05 恢复修复](docs/releases/2026-12-06-recovery-fixes.md)补充的是离线回归证据，未新增真实模型效果结论。修复后的全量 200 题复跑与符号层消融仍待开展。
 
 ---
 

@@ -5,6 +5,7 @@ import math
 import os
 import re
 import time
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
@@ -67,6 +68,7 @@ def credential(env_name: str | None) -> str | None:
 
 
 MAX_ERROR_SNIPPET_BYTES = 8192
+MAX_ERROR_DIAGNOSTIC_SECONDS = 0.25
 PROVIDER_ERROR_CODES = frozenset(
     {
         "insufficient_balance",
@@ -354,6 +356,18 @@ async def _read_provider_error_code(response: httpx.Response, *, secret: str | N
         return None
 
 
+async def _close_error_resource(close: Callable[[], Awaitable[None]], deadline: float) -> None:
+    """Best-effort cleanup after known HTTP failure, without consuming its whole deadline."""
+    try:
+        remaining = max(0.0, deadline - time.monotonic())
+        async with asyncio.timeout(min(MAX_ERROR_DIAGNOSTIC_SECONDS, remaining / 2)):
+            await close()
+    except Exception:
+        # Cleanup diagnostics cannot replace the already received failure. In particular,
+        # CancelledError is a BaseException and still propagates on explicit cancellation.
+        return
+
+
 class TransportError(RuntimeError):
     def __init__(
         self,
@@ -528,65 +542,90 @@ class JsonHttp:
         }
         if secret is not None:
             headers["Authorization"] = "Bearer " + secret
+        deadline = time.monotonic() + timeout
+        known_error: TransportError | None = None
+        response: httpx.Response | None = None
+        client = httpx.AsyncClient(
+            timeout=httpx.Timeout(timeout),
+            follow_redirects=False,
+            trust_env=False,
+            limits=httpx.Limits(max_connections=1, max_keepalive_connections=0),
+            transport=self.transport,
+        )
         try:
-            async with (
-                asyncio.timeout(timeout),
-                httpx.AsyncClient(
-                    timeout=httpx.Timeout(timeout),
-                    follow_redirects=False,
-                    trust_env=False,
-                    limits=httpx.Limits(max_connections=1, max_keepalive_connections=0),
-                    transport=self.transport,
-                ) as client,
-                client.stream(
-                    "POST",
-                    self.base_url + path,
-                    content=body,
-                    headers=headers,
-                ) as response,
-            ):
-                if response.status_code != 200:
-                    raise TransportError(
-                        "http_error",
-                        response.status_code,
-                        retry_after=_retry_after(response.headers.get("retry-after")),
-                        provider_error_code=await _read_provider_error_code(
-                            response, secret=secret
+            async with asyncio.timeout(timeout):
+                try:
+                    response = await client.send(
+                        client.build_request(
+                            "POST", self.base_url + path, content=body, headers=headers
                         ),
+                        stream=True,
                     )
-                if response.headers.get("content-encoding", "identity").lower() != "identity":
-                    raise TransportError("invalid_response", response.status_code)
-                content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
-                if content_type != "application/json":
-                    raise TransportError("invalid_response", response.status_code)
-                chunks = bytearray()
-                async for chunk in response.aiter_bytes(chunk_size=65536):
-                    if len(chunks) + len(chunk) > max_response_bytes:
-                        raise TransportError("response_limit", response.status_code)
-                    chunks.extend(chunk)
-                if secret is not None and secret.encode("ascii") in chunks:
-                    raise TransportError("invalid_response", response.status_code)
-                document = strict_json(chunks.decode("utf-8"), max_response_bytes)
-                require(type(document) is dict, "Expected response object")
-                if secret is not None:
-                    pending = [document]
-                    while pending:
-                        item = pending.pop()
-                        if isinstance(item, dict):
-                            pending.extend(item.keys())
-                            pending.extend(item.values())
-                        elif isinstance(item, list):
-                            pending.extend(item)
-                        elif isinstance(item, str) and secret in item:
-                            raise TransportError("invalid_response", response.status_code)
-                return HttpReply(response.status_code, document)
+                    if response.status_code != 200:
+                        # Save the definite outcome before optional diagnostics. A slow or
+                        # broken error body must not turn an HTTP failure into an unknown send.
+                        known_error = TransportError(
+                            "http_error",
+                            response.status_code,
+                            retry_after=_retry_after(response.headers.get("retry-after")),
+                        )
+                        remaining = max(0.0, deadline - time.monotonic())
+                        try:
+                            async with asyncio.timeout(
+                                min(MAX_ERROR_DIAGNOSTIC_SECONDS, remaining / 4)
+                            ):
+                                known_error.provider_error_code = await _read_provider_error_code(
+                                    response, secret=secret
+                                )
+                        except TimeoutError:
+                            pass
+                        raise known_error
+                    if response.headers.get("content-encoding", "identity").lower() != "identity":
+                        raise TransportError("invalid_response", response.status_code)
+                    content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
+                    if content_type != "application/json":
+                        raise TransportError("invalid_response", response.status_code)
+                    chunks = bytearray()
+                    async for chunk in response.aiter_bytes(chunk_size=65536):
+                        if len(chunks) + len(chunk) > max_response_bytes:
+                            raise TransportError("response_limit", response.status_code)
+                        chunks.extend(chunk)
+                    if secret is not None and secret.encode("ascii") in chunks:
+                        raise TransportError("invalid_response", response.status_code)
+                    document = strict_json(chunks.decode("utf-8"), max_response_bytes)
+                    require(type(document) is dict, "Expected response object")
+                    if secret is not None:
+                        pending = [document]
+                        while pending:
+                            item = pending.pop()
+                            if isinstance(item, dict):
+                                pending.extend(item.keys())
+                                pending.extend(item.values())
+                            elif isinstance(item, list):
+                                pending.extend(item)
+                            elif isinstance(item, str) and secret in item:
+                                raise TransportError("invalid_response", response.status_code)
+                    return HttpReply(response.status_code, document)
+                finally:
+                    if known_error is not None:
+                        try:
+                            if response is not None:
+                                await _close_error_resource(response.aclose, deadline)
+                        finally:
+                            await _close_error_resource(client.aclose, deadline)
+                    else:
+                        try:
+                            if response is not None:
+                                await response.aclose()
+                        finally:
+                            await client.aclose()
         except (httpx.ConnectTimeout, httpx.PoolTimeout):
-            raise TransportError("timeout", sent=False) from None
+            raise known_error or TransportError("timeout", sent=False) from None
         except (TimeoutError, httpx.TimeoutException):
-            raise TransportError("timeout") from None
+            raise known_error or TransportError("timeout") from None
         except httpx.ConnectError:
-            raise TransportError("transport_error", sent=False) from None
+            raise known_error or TransportError("transport_error", sent=False) from None
         except httpx.HTTPError:
-            raise TransportError("transport_error") from None
+            raise known_error or TransportError("transport_error") from None
         except (ContractError, UnicodeError):
             raise TransportError("invalid_response", 200) from None

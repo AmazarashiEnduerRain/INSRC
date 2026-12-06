@@ -515,6 +515,41 @@ def _storage_summary(root: Path) -> dict[str, int]:
     }
 
 
+def _verify_fixture_metrics(metrics: dict[str, Any], fixture: dict[str, Any]) -> None:
+    """A completed evaluation is not sufficient for the fixed arithmetic regression."""
+    samples = len(fixture["eval_sample_ids"])
+    requested = samples * fixture["rollouts"]
+    expected = {
+        "requested_samples": samples,
+        "requested": requested,
+        "completed": requested,
+        "scored": requested,
+        "correct": requested,
+        "incorrect": 0,
+        "missing": 0,
+        "unanswered": 0,
+        "judge_unknown": 0,
+        "missing_reference": 0,
+        "completed_unjudged": 0,
+    }
+    require(
+        all(
+            type(metrics.get(key)) is int and metrics[key] == value
+            for key, value in expected.items()
+        )
+        and metrics.get("run_status")
+        == {
+            "completed": requested,
+            "failed": 0,
+            "missing": 0,
+            "pending": 0,
+            "recovery_blocked": 0,
+            "running": 0,
+        },
+        "Baseline v2 synthetic arithmetic or coverage regression",
+    )
+
+
 async def run_baseline_v2(root: Path) -> dict[str, Any]:
     """Run and replay the frozen C6 offline v2 baseline with RSS and usage/v3 accounting."""
     contract = verify_baseline_v2_contract()
@@ -574,6 +609,7 @@ async def run_baseline_v2(root: Path) -> dict[str, Any]:
         )
         times["evaluate_scored"] = time.perf_counter() - t0
         require(scored["status"] == "completed", "Baseline v2 evaluate-scored failed")
+        _verify_fixture_metrics(scored["metrics"], fixture)
 
         t0 = time.perf_counter()
         reported = await run_experiment(
